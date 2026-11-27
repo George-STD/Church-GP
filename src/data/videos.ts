@@ -1,0 +1,277 @@
+import type { EpisodeId } from "@/types/theophany";
+import {
+  normalizeVideoSourceId,
+  type VideoAspectRatio,
+  type VideoSourceType,
+} from "@/lib/video";
+
+export interface VideoEntry {
+  /** Matches the course episode ID (1..27). */
+  id: EpisodeId;
+  /** Episode title displayed in player captions and accessibility labels. */
+  title: string;
+  /** Course unit / section this video belongs to. */
+  section: string;
+  /** Responsive aspect ratio — defaults to vertical "9:16" (switchable to "16:9" per video). */
+  aspectRatio: VideoAspectRatio;
+  /** Hosting provider: Google Drive ("gdrive") or YouTube / Shorts ("youtube"). */
+  sourceType: VideoSourceType;
+  /**
+   * Paste either the raw ID or the full share link:
+   * - Google Drive: FILE_ID or https://drive.google.com/file/d/<FILE_ID>/view?usp=sharing
+   *   (Make sure Drive sharing is set to "Anyone with the link".)
+   * - YouTube / Shorts: VIDEO_ID or https://youtu.be/<VIDEO_ID> or https://youtube.com/shorts/<VIDEO_ID>
+   *
+   * Leave empty ("") to display the clean fallback placeholder UI.
+   */
+  sourceId: string;
+}
+
+/**
+ * Centralized Video Registry — «الظهورات الإلهية في العهد القديم»
+ *
+ * Update `sourceType` ("gdrive" | "youtube"), `aspectRatio` ("9:16" | "16:9"),
+ * and `sourceId` here whenever a new episode video is uploaded.
+ */
+export const VIDEOS: readonly VideoEntry[] = [
+  /* ──────────────── الوحدة الأولى: الأساس اللاهوتي ──────────────── */
+  {
+    id: 1,
+    title: "هل يستطيع الإنسان أن يرى الله غير المرئي؟",
+    section: "الوحدة الأولى: الأساس اللاهوتي",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 2,
+    title: "يهوه قادر أن يتجلى لأصفيائه",
+    section: "الوحدة الأولى: الأساس اللاهوتي",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 3,
+    title: "الثالوث وظهورات يهوه",
+    section: "الوحدة الأولى: الأساس اللاهوتي",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 4,
+    title: "ظهورات يهوه الرب الإله في العهد القديم",
+    section: "الوحدة الأولى: الأساس اللاهوتي",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+
+  /* ──────────────── الوحدة الثانية: عصر الآباء البطاركة ──────────────── */
+  {
+    id: 5,
+    title: "أول ظهورات يهوه لأبرام وضيافة إبراهيم عند بلوطات مَمْرا",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 6,
+    title: "الظهور الإلهي لإبراهيم عند تقديمه إسحق",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 7,
+    title: "الظهور الإلهي عند قطع الله ميثاقاً مع إبراهيم",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 8,
+    title: "ظهور الله لهاجر في هيئة «ملاك الرب»",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 9,
+    title: "ظهور يهوه لإسحق مرتين",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 10,
+    title: "ظهور يهوه ليعقوب أول مرة (سلم بيت إيل)",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 11,
+    title: "ظهور الله ليعقوب ثاني مرة (في حاران)",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 12,
+    title: "ظهور الله ليعقوب للمرة الثالثة (مصارعة فنيئيل)",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 13,
+    title: "حديث يهوه عن ظهوراته لإبراهيم وإسحق ويعقوب",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+
+  /* ──────────────── الوحدة الثالثة: موسى والخروج وسيناء ──────────────── */
+  {
+    id: 14,
+    title: "ظهور الله لموسى مرات أخرى كثيرة ومعاينته لمجده",
+    section: "الوحدة الثالثة: موسى والخروج وسيناء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 15,
+    title: "ظهورات الله لشعب إسرائيل في هيئة عمود السحاب وعمود النار",
+    section: "الوحدة الثالثة: موسى والخروج وسيناء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 16,
+    title: "حلول الله في مسكن خيمة الاجتماع",
+    section: "الوحدة الثالثة: موسى والخروج وسيناء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 17,
+    title: "ظهور الله بمجده لموسى وللشعب على جبل سيناء كنار آكلة",
+    section: "الوحدة الثالثة: موسى والخروج وسيناء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+
+  /* ──────────────── الوحدة الرابعة: القضاة والملوك والأنبياء ──────────────── */
+  {
+    id: 18,
+    title: "ظهور الله لبلعام",
+    section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 19,
+    title: "ظهور الله لإيليا على جبل حوريب",
+    section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 20,
+    title: "ظهور يهوه لجدعون في هيئة «ملاك الرب»",
+    section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 21,
+    title: "ظهور يهوه لسليمان الملك في الحلم مرتين",
+    section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+
+  /* ──────────────── الوحدة الخامسة: الرؤى النبوية الكبرى ──────────────── */
+  {
+    id: 22,
+    title: "إشعياء النبي يرى «رب الجنود (يهوه صباؤوت)»",
+    section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 23,
+    title: "لمن كانت تُرفع تسبحة السرافيم ثلاثية التقديس؟",
+    section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 24,
+    title: "حزقيال النبي يرى مجد يهوه مرات كثيرة",
+    section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 25,
+    title: "دانيال النبي يرى «القديم الأيام» جالساً على العرش",
+    section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+
+  /* ──────────────── الوحدة السادسة: الروح القدس والخاتمة ──────────────── */
+  {
+    id: 26,
+    title: "أين الروح القدس في العهد القديم؟ (الخلق والنبوة)",
+    section: "الوحدة السادسة: الروح القدس في العهد القديم والخاتمة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+  {
+    id: 27,
+    title: "عمل الروح القدس في قادة الشعب وخاتمة الظهورات الإلهية",
+    section: "الوحدة السادسة: الروح القدس في العهد القديم والخاتمة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "",
+  },
+];
+
+export const VIDEOS_BY_ID: Record<EpisodeId, VideoEntry> = Object.fromEntries(
+  VIDEOS.map((entry) => [entry.id, entry]),
+) as Record<EpisodeId, VideoEntry>;
+
+export function getVideoById(id: EpisodeId): VideoEntry {
+  return VIDEOS_BY_ID[id];
+}
+
+export function hasVideoSource(id: EpisodeId): boolean {
+  const entry = VIDEOS_BY_ID[id];
+  return Boolean(normalizeVideoSourceId(entry.sourceType, entry.sourceId));
+}
