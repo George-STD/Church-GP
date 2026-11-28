@@ -83,7 +83,7 @@ export function renderHighlightedArabic(text: string, normalizedQuery: string): 
     nodes.push(
       <mark
         key={`${start}-${end}`}
-        className="rounded-sm bg-gold/35 px-0.5 text-foreground ring-1 ring-gold/40 dark:bg-gold/30 dark:text-parchment"
+        className="rounded-sm bg-gold/30 px-0.5 text-foreground dark:text-parchment"
       >
         {text.slice(start, end)}
       </mark>,

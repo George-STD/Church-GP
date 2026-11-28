@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "theme";
@@ -39,23 +38,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"}
       title={isDark ? "الوضع الفاتح" : "الوضع الداكن"}
       className={cn(
-        "relative inline-flex size-10 items-center justify-center overflow-hidden rounded-full",
-        "border border-border bg-surface/70 text-heading transition-colors hover:border-gold hover:text-gold",
+        "inline-flex size-9 cursor-pointer items-center justify-center rounded-md",
+        "border border-border bg-surface text-heading transition-colors hover:border-foreground/40",
         className,
       )}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={isDark ? "moon" : "sun"}
-          initial={{ y: -14, opacity: 0, rotate: -45 }}
-          animate={{ y: 0, opacity: 1, rotate: 0 }}
-          exit={{ y: 14, opacity: 0, rotate: 45 }}
-          transition={{ duration: 0.2 }}
-          className="flex"
-        >
-          {isDark ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />}
-        </motion.span>
-      </AnimatePresence>
+      {isDark ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />}
     </button>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Film } from "lucide-react";
 import { CopticCross } from "@/components/ui/CopticCross";
 import {
@@ -63,8 +62,7 @@ export function VideoPlayer({
   return (
     <figure
       className={cn(
-        "w-full overflow-hidden rounded-2xl border border-border bg-ink shadow-[0_20px_50px_-20px_rgb(26_31_46/0.45)]",
-        "ring-1 ring-gold/25 dark:shadow-black/50",
+        "w-full overflow-hidden rounded-lg border border-border bg-ink",
         FRAME_MAX_WIDTH[aspectRatio],
         className,
       )}
@@ -83,27 +81,24 @@ export function VideoPlayer({
               referrerPolicy="strict-origin-when-cross-origin"
               onLoad={() => setLoadedUrl(embedUrl)}
               className={cn(
-                "absolute inset-0 size-full border-0 transition-opacity duration-500",
+                "absolute inset-0 size-full border-0 transition-opacity duration-300",
                 isLoaded ? "opacity-100" : "opacity-0",
               )}
             />
           </>
         ) : (
-          <PendingPlaceholder section={section} aspectRatio={aspectRatio} />
+          <PendingPlaceholder section={section} />
         )}
       </div>
 
       {showCaption && (
-        <figcaption className="flex items-center justify-between gap-3 border-t border-gold/20 bg-ink px-4 py-3 text-sm text-parchment/85 dark:bg-night-elevated">
+        <figcaption className="flex items-center justify-between gap-3 border-t border-white/10 bg-ink px-4 py-2.5 text-sm text-parchment/80">
           <div className="flex min-w-0 items-center gap-2">
             <Film className="size-4 shrink-0 text-gold" aria-hidden="true" />
             <span className="truncate">{title}</span>
           </div>
           {embedUrl && (
-            <span
-              dir="ltr"
-              className="shrink-0 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[11px] font-semibold text-gold-light"
-            >
+            <span dir="ltr" className="shrink-0 text-xs text-parchment/50">
               {SOURCE_LABELS[sourceType]}
             </span>
           )}
@@ -115,69 +110,24 @@ export function VideoPlayer({
 
 function LoadingSkeleton() {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-ink" aria-hidden="true">
-      <div className="absolute inset-0 animate-shimmer bg-gradient-to-l from-transparent via-gold/10 to-transparent" />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <CopticCross className="size-12 animate-pulse text-gold/40" />
-      </div>
+    <div
+      className="absolute inset-0 flex items-center justify-center bg-ink"
+      aria-hidden="true"
+    >
+      <span className="text-xs text-parchment/50">جارٍ التحميل…</span>
     </div>
   );
 }
 
-function PendingPlaceholder({
-  section,
-  aspectRatio,
-}: {
-  section?: string;
-  aspectRatio: VideoAspectRatio;
-}) {
+function PendingPlaceholder({ section }: { section?: string }) {
   return (
     <div
       role="status"
-      className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden bg-[radial-gradient(ellipse_at_center,_#2a1a1f_0%,_#1a1f2e_55%,_#121318_100%)] p-6 text-center"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink p-6 text-center"
     >
-      {/* Decorative antique-gold frame */}
-      <div className="pointer-events-none absolute inset-3 rounded-xl border border-gold/20 sm:inset-5" />
-      <div className="pointer-events-none absolute inset-0 animate-shimmer bg-gradient-to-l from-transparent via-gold/[0.06] to-transparent" />
-
-      <motion.div
-        animate={{ scale: [1, 1.06, 1], opacity: [0.75, 1, 0.75] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        className="relative flex size-16 items-center justify-center rounded-full bg-burgundy/60 text-gold ring-1 ring-gold/40 sm:size-20"
-      >
-        <span className="absolute inset-0 rounded-full bg-gold/10 blur-xl" />
-        <CopticCross className="relative size-9 sm:size-11" />
-      </motion.div>
-
-      <div className="relative space-y-2">
-        {section && (
-          <p className="text-xs font-semibold text-gold/80">{section}</p>
-        )}
-        <p className="font-display text-xl text-gold-light sm:text-2xl">
-          جاري تجهيز الفيديو...
-        </p>
-        <p className="text-xs text-parchment/65 sm:text-sm">
-          سيتم رفع هذه الحلقة قريباً بنعمة الله
-        </p>
-      </div>
-
-      <span
-        dir="ltr"
-        className="relative rounded-full border border-gold/25 bg-white/5 px-3 py-0.5 text-[11px] font-medium text-parchment/55"
-      >
-        {aspectRatio} • Google Drive / YouTube Ready
-      </span>
-
-      <div className="relative flex gap-1.5" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <motion.span
-            key={i}
-            className="size-1.5 rounded-full bg-gold"
-            animate={{ opacity: [0.2, 1, 0.2] }}
-            transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.2 }}
-          />
-        ))}
-      </div>
+      <CopticCross className="size-8 text-gold/50" />
+      <p className="font-display text-lg text-parchment/85">لم يُرفع الفيديو بعد</p>
+      {section && <p className="text-xs text-parchment/50">{section}</p>}
     </div>
   );
 }

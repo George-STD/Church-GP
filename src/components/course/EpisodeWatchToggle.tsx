@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { CheckCircle2, Circle } from "lucide-react";
 import { useWatchedEpisodes } from "@/hooks/useWatchedEpisodes";
 import { cn, toArabicDigits } from "@/lib/utils";
@@ -17,25 +16,24 @@ export function EpisodeWatchToggle({ episodeId, className }: EpisodeWatchToggleP
 
   return (
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
-      <motion.button
+      <button
         type="button"
-        whileTap={{ scale: 0.97 }}
         onClick={() => toggleWatched(episodeId)}
         aria-pressed={watched}
         className={cn(
-          "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-sm font-bold shadow-xs transition-all",
+          "inline-flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors",
           watched
-            ? "border-emerald-600/45 bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-600/90"
-            : "border-gold/55 bg-surface text-heading hover:border-gold hover:bg-gold/10",
+            ? "border-emerald-600/45 bg-emerald-600 text-white hover:bg-emerald-700 dark:border-emerald-500/40"
+            : "border-foreground/20 bg-surface text-heading hover:border-foreground/40 hover:bg-foreground/[0.03]",
         )}
       >
         {watched ? (
-          <CheckCircle2 className="size-4.5 shrink-0" />
+          <CheckCircle2 className="size-4 shrink-0" />
         ) : (
-          <Circle className="size-4.5 shrink-0 text-gold" />
+          <Circle className="size-4 shrink-0 text-gold-dark dark:text-gold" />
         )}
         <span>{watched ? "تمت المشاهدة" : "تحديد كـ تمت المشاهدة"}</span>
-      </motion.button>
+      </button>
 
       <span className="text-xs font-semibold text-muted">
         إنجازك الكلي: {toArabicDigits(count)} / {toArabicDigits(total)} حلقة

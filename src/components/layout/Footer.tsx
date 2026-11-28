@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Church, GraduationCap, PenLine, Presentation } from "lucide-react";
 import { CopticCross } from "@/components/ui/CopticCross";
-import { OrnamentDivider } from "@/components/ui/OrnamentDivider";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import { toArabicDigits } from "@/lib/utils";
 
@@ -9,16 +8,12 @@ export function Footer() {
   const year = toArabicDigits(new Date().getFullYear());
 
   return (
-    <footer className="mt-24 bg-ink text-parchment/85 dark:bg-night-elevated">
-      <div className="h-1 bg-gradient-to-l from-burgundy via-gold to-burgundy" />
-
+    <footer className="mt-24 border-t border-border bg-ink text-parchment/85 dark:bg-night-elevated">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
         {/* Project */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-full bg-burgundy text-gold ring-1 ring-gold/40">
-              <CopticCross className="size-6" />
-            </span>
+            <CopticCross className="size-6 shrink-0 text-gold" />
             <div>
               <p className="font-display text-xl font-bold text-gold-light">{SITE.title}</p>
               <p className="text-xs tracking-wide text-parchment/60" dir="ltr">
@@ -41,7 +36,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <div className="mt-4 border-t border-gold/15 pt-3">
+          <div className="mt-4 border-t border-parchment/10 pt-3">
             <Link
               href="/present"
               className="inline-flex items-center gap-2 text-xs font-medium text-parchment/65 transition-colors hover:text-gold-light"
@@ -83,12 +78,13 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
-        <OrnamentDivider className="text-gold/50" />
-        <p className="mt-6 text-center text-xs text-parchment/50">
-          «اَللهُ لَمْ يَرَهُ أَحَدٌ قَطُّ. اَلابْنُ الْوَحِيدُ الَّذِي هُوَ فِي حِضْنِ الآبِ هُوَ خَبَّرَ» (يو ١: ١٨)
-          <span className="mx-2">•</span>
-          {year}
-        </p>
+        <div className="border-t border-parchment/10 pt-6">
+          <p className="text-center text-xs text-parchment/50">
+            «اَللهُ لَمْ يَرَهُ أَحَدٌ قَطُّ. اَلابْنُ الْوَحِيدُ الَّذِي هُوَ فِي حِضْنِ الآبِ هُوَ خَبَّرَ» (يو ١: ١٨)
+            <span className="mx-2">•</span>
+            {year}
+          </p>
+        </div>
       </div>
     </footer>
   );

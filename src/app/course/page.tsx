@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 function CourseCatalogFallback() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 pb-16 sm:px-6 lg:px-8">
-      <div className="h-36 animate-pulse rounded-3xl border border-border bg-surface/70" />
+      <div className="panel h-36" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="h-72 animate-pulse rounded-3xl border border-border bg-surface/70" />
+          <div key={i} className="panel h-72" />
         ))}
       </div>
     </div>

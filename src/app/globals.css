@@ -16,17 +16,6 @@
   --color-ink: #1a1f2e;
   --color-night: #121318;
   --color-night-elevated: #1b1d24;
-
-  --animate-shimmer: shimmer 2.4s linear infinite;
-
-  @keyframes shimmer {
-    from {
-      transform: translateX(100%);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
 }
 
 /* ───────────── Semantic tokens (switch with theme) ───────────── */
@@ -50,7 +39,7 @@
   --foreground: #1a1f2e;
   --surface: #ffffff;
   --muted: #5b5f6b;
-  --border: rgb(197 155 67 / 0.3);
+  --border: #e3d9c6;
   --heading: #6b1d1d;
   --primary: #6b1d1d;
   --primary-foreground: #faf7f2;
@@ -63,7 +52,7 @@
   --foreground: #ede6d9;
   --surface: #1b1d24;
   --muted: #a7a29a;
-  --border: rgb(197 155 67 / 0.22);
+  --border: #2c2d34;
   --heading: #ddbf7a;
   --primary: #7e2626;
   --primary-foreground: #faf7f2;
@@ -80,11 +69,6 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     min-height: 100dvh;
-    /* Subtle parchment glow */
-    background-image:
-      radial-gradient(circle at 85% -10%, rgb(197 155 67 / 0.1), transparent 45%),
-      radial-gradient(circle at 0% 110%, rgb(107 29 29 / 0.06), transparent 40%);
-    background-attachment: fixed;
     transition:
       background-color 0.3s ease,
       color 0.3s ease;
@@ -118,6 +102,30 @@
 
   .verse-ref {
     @apply font-sans text-sm font-semibold text-gold-dark dark:text-gold;
+  }
+
+  .eyebrow {
+    @apply text-[13px] font-semibold text-gold-dark dark:text-gold;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-burgundy-light;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-foreground/20 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/40 hover:bg-foreground/[0.03];
+  }
+
+  .text-link {
+    @apply font-semibold text-heading underline decoration-gold/60 underline-offset-4 transition-colors hover:decoration-current dark:text-gold-light;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-sm border border-border px-2 py-0.5 text-xs text-muted;
+  }
+
+  .panel {
+    @apply rounded-lg border border-border bg-surface;
   }
 }
 
