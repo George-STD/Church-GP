@@ -3,11 +3,25 @@
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, ChevronDown, RotateCcw, XCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  Columns2,
+  PlayCircle,
+  RotateCcw,
+  Sparkles,
+  Trophy,
+  XCircle,
+} from "lucide-react";
 import { QUIZ_QUESTIONS } from "@/data/quiz";
 import type { QuizDifficulty } from "@/types/theophany";
 import { formatBibleRef } from "@/lib/format";
 import { cn, toArabicDigits } from "@/lib/utils";
+import { CopticCross } from "@/components/ui/CopticCross";
+import { OrnamentDivider } from "@/components/ui/OrnamentDivider";
 import { VerseCard } from "@/components/ui/VerseCard";
 
 type QuizPhase = "start" | "active" | "results";
@@ -22,10 +36,25 @@ const OPTION_LETTERS: Record<OptionIndex, string> = {
   3: "د",
 };
 
-const DIFFICULTY_LABELS: Record<QuizDifficulty, string> = {
-  easy: "مستوى تمهيدي",
-  medium: "مستوى متوسط",
-  hard: "مستوى متعمق",
+const DIFFICULTY_META: Record<
+  QuizDifficulty,
+  { label: string; badgeClass: string }
+> = {
+  easy: {
+    label: "مستوى تمهيدي",
+    badgeClass:
+      "border-emerald-600/30 bg-emerald-600/10 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300",
+  },
+  medium: {
+    label: "مستوى متوسط",
+    badgeClass:
+      "border-gold/45 bg-gold/15 text-gold-dark dark:border-gold/40 dark:bg-gold/15 dark:text-gold-light",
+  },
+  hard: {
+    label: "مستوى متعمق",
+    badgeClass:
+      "border-crimson/35 bg-crimson/10 text-crimson dark:border-rose-400/35 dark:bg-rose-500/15 dark:text-rose-200",
+  },
 };
 
 const BEST_SCORE_STORAGE_KEY = "theophanies-ot-quiz-best-score";
@@ -106,7 +135,7 @@ function getScoreTier(score: number, total: number): ScoreTier {
       title: "بداية مباركة على طريق المعرفة",
       message:
         "أحسنت المحاولة! لديك حصيلة جيدة من المفاهيم الأساسية، وننصحك بمتابعة حلقات الكورس المرئي وتصفح المقارنات اللاهوتية ثم إعادة الاختبار لترسيخ الفهم.",
-      ringColorClass: "text-gold-dark dark:text-gold-light",
+      ringColorClass: "text-lapis-light dark:text-gold-light",
     };
   }
 
@@ -115,7 +144,7 @@ function getScoreTier(score: number, total: number): ScoreTier {
     title: "تعمّق في الكلمة واكتشف سر الظهورات",
     message:
       "كل خادم يبدأ بالتعلم والتأمل في كلمة الله وأقوال الآباء. ابدأ بمشاهدة حلقات الكورس المرئي أو قراءة فصول البحث، ثم عُد لاختبار فهمك من جديد وستلمس الفارق.",
-    ringColorClass: "text-burgundy dark:text-rose-400",
+    ringColorClass: "text-crimson dark:text-rose-400",
   };
 }
 
@@ -242,77 +271,92 @@ export function TheologicalQuiz() {
         {phase === "start" && (
           <motion.div
             key="quiz-start"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="panel p-6 sm:p-10"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden rounded-3xl border border-gold/35 bg-surface/95 p-6 shadow-md backdrop-blur-xs sm:p-10"
           >
-            <div className="space-y-4">
-              <p className="eyebrow">اختبار المراجعة الشاملة</p>
-              <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
+            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l from-lapis via-gold to-crimson" />
+            <div
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(198_146_54/0.11),transparent_58%)]"
+              aria-hidden="true"
+            />
+
+            <div className="relative mx-auto max-w-2xl text-center">
+              <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-lapis to-lapis-dark text-gold shadow-md ring-2 ring-gold/45">
+                <CopticCross className="size-8" />
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1 text-xs font-bold text-gold-dark dark:text-gold-light">
+                اختبار المراجعة الشاملة
+              </span>
+
+              <h2 className="mt-3 font-display text-2xl font-bold text-heading sm:text-3xl">
                 مراجعة شاملة في عقيدة الظهورات الإلهية
               </h2>
-              <p className="max-w-2xl text-base leading-relaxed text-muted">
+              <p className="mt-3 text-base leading-relaxed text-muted">
                 اختبر استيعابك لرحلة ظهورات يهوه في العهد القديم عبر{" "}
-                <strong className="font-semibold text-foreground">
+                <strong className="font-bold text-foreground">
                   {toArabicDigits(total)} سؤالاً
                 </strong>{" "}
                 أرثوذكسياً مستمداً مباشرة من البحث المكتوب وحلقات الكورس، مع شرح
                 لاهوتي وشاهد كتابي فوري عقب كل إجابة.
               </p>
-            </div>
 
-            {/* Divided Stats Row */}
-            <div className="mt-7 grid border-y border-border sm:grid-cols-3">
-              <div className="border-b border-border py-4 sm:border-b-0 sm:pe-5">
-                <p className="font-display text-2xl font-bold text-heading">
-                  {toArabicDigits(total)}
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-muted">
-                  سؤالاً متعدد الاختيارات
-                </p>
+              {/* Overview stat cards */}
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl border border-gold/25 bg-background/80 p-4 shadow-2xs">
+                  <p className="font-display text-2xl font-bold text-heading">
+                    {toArabicDigits(total)}
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-muted">
+                    سؤالاً متعدد الاختيارات
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-gold/25 bg-background/80 p-4 shadow-2xs">
+                  <p className="font-display text-2xl font-bold text-heading">
+                    ٣ مستويات
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-muted">
+                    {toArabicDigits(difficultyCounts.easy)} تمهيدي •{" "}
+                    {toArabicDigits(difficultyCounts.medium)} متوسط •{" "}
+                    {toArabicDigits(difficultyCounts.hard)} متعمق
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-gold/25 bg-background/80 p-4 shadow-2xs">
+                  <p className="font-display text-2xl font-bold text-gold-dark dark:text-gold">
+                    {bestScore !== null
+                      ? `${toArabicDigits(bestScore)} / ${toArabicDigits(total)}`
+                      : "—"}
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-muted">
+                    {bestScore !== null ? "أفضل نتيجة محفوظة" : "أول محاولة لك"}
+                  </p>
+                </div>
               </div>
-              <div className="border-b border-border py-4 sm:border-s sm:border-b-0 sm:px-5">
-                <p className="font-display text-2xl font-bold text-heading">
-                  ٣ مستويات
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-muted">
-                  {toArabicDigits(difficultyCounts.easy)} تمهيدي ·{" "}
-                  {toArabicDigits(difficultyCounts.medium)} متوسط ·{" "}
-                  {toArabicDigits(difficultyCounts.hard)} متعمق
-                </p>
-              </div>
-              <div className="py-4 sm:border-s sm:ps-5">
-                <p className="font-display text-2xl font-bold text-gold-dark dark:text-gold">
-                  {bestScore !== null
-                    ? `${toArabicDigits(bestScore)} / ${toArabicDigits(total)}`
-                    : "—"}
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-muted">
-                  {bestScore !== null ? "أفضل نتيجة محفوظة" : "أول محاولة لك"}
-                </p>
-              </div>
-            </div>
 
-            {bestScore !== null && (
-              <p className="mt-5 text-sm text-muted">
-                أفضل نتيجة سابقة لك:{" "}
-                <strong className="text-heading">
-                  {toArabicDigits(bestScore)} من {toArabicDigits(total)}
-                </strong>{" "}
-                ({toArabicDigits(Math.round((bestScore / total) * 100))}٪)
-              </p>
-            )}
+              {bestScore !== null && (
+                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold text-gold-dark dark:text-gold-light">
+                  <Trophy className="size-4 text-gold" aria-hidden="true" />
+                  <span>
+                    أفضل نتيجة سابقة لك:{" "}
+                    {toArabicDigits(bestScore)} من {toArabicDigits(total)} (
+                    {toArabicDigits(Math.round((bestScore / total) * 100))}٪)
+                  </span>
+                </div>
+              )}
 
-            <div className="mt-7">
-              <button
-                type="button"
-                onClick={handleStart}
-                className="btn-primary w-full cursor-pointer px-7 py-3 text-base sm:w-auto"
-              >
-                ابدأ الاختبار الآن ←
-              </button>
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={handleStart}
+                  className="btn-primary w-full cursor-pointer px-8 py-3.5 text-base sm:w-auto"
+                >
+                  <span>ابدأ الاختبار الآن</span>
+                  <ArrowLeft className="size-5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </motion.div>
         )}
@@ -321,61 +365,87 @@ export function TheologicalQuiz() {
         {phase === "active" && currentQuestion && (
           <motion.div
             key="quiz-active"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-6"
           >
             {/* Progress & Score Header */}
-            <div className="panel p-4 sm:p-5">
-              <p className="text-sm text-muted">
-                <strong className="font-semibold text-heading">
-                  سؤال {toArabicDigits(currentIndex + 1)} من {toArabicDigits(total)}
-                </strong>
-                {" · "}
-                <span>{DIFFICULTY_LABELS[currentQuestion.difficulty]}</span>
-                {" · "}
-                <span>
-                  النتيجة {toArabicDigits(score)}/{toArabicDigits(total)}
-                </span>
-                {bestScore !== null && ` · الأفضل ${toArabicDigits(bestScore)}`}
-              </p>
+            <div className="rounded-2xl border border-gold/30 bg-surface/95 p-4 shadow-xs backdrop-blur-xs sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-lapis to-lapis-light px-3.5 py-1 text-xs font-bold text-primary-foreground shadow-2xs ring-1 ring-gold/40">
+                    سؤال {toArabicDigits(currentIndex + 1)} من{" "}
+                    {toArabicDigits(total)}
+                  </span>
+                  <span
+                    className={cn(
+                      "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold",
+                      DIFFICULTY_META[currentQuestion.difficulty].badgeClass,
+                    )}
+                  >
+                    {DIFFICULTY_META[currentQuestion.difficulty].label}
+                  </span>
+                </div>
 
-              {/* Solid Progress Bar */}
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/12 px-3.5 py-1 text-xs font-bold text-gold-dark dark:text-gold-light">
+                    <Award className="size-3.5 text-gold" aria-hidden="true" />
+                    <span>
+                      النتيجة: {toArabicDigits(score)} / {toArabicDigits(total)}
+                    </span>
+                  </span>
+                  {bestScore !== null && (
+                    <span className="hidden items-center gap-1 rounded-full border border-border bg-background/80 px-3 py-1 text-xs font-semibold text-muted sm:inline-flex">
+                      <Trophy className="size-3.5 text-gold" aria-hidden="true" />
+                      <span>الأفضل: {toArabicDigits(bestScore)}</span>
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Animated RTL Progress Bar */}
               <div
-                className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-border"
+                className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-parchment-deep dark:bg-night"
                 role="progressbar"
                 aria-valuenow={Math.round(progressPercent)}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="نسبة التقدم في الاختبار"
               >
-                <div
-                  style={{ width: `${progressPercent}%` }}
-                  className="h-full rounded-full bg-primary transition-[width] duration-300 dark:bg-gold"
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-l from-lapis via-lapis-light to-gold"
+                  initial={false}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
             </div>
 
-            {/* Question Card (Opacity-only transition) */}
+            {/* Question Card with Smooth Transition */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentQuestion.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="panel p-5 sm:p-8"
+                initial={{ opacity: 0, x: -18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 18 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="relative overflow-hidden rounded-3xl border border-gold/30 bg-surface/95 p-5 shadow-sm backdrop-blur-xs sm:p-8"
               >
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-lapis via-gold to-crimson" />
+
                 {/* Question prompt */}
                 <div className="mb-6">
-                  <p className="mb-2 text-xs text-muted">
-                    الفصل {toArabicDigits(currentQuestion.chapterId)}
-                    {currentQuestion.episodeId
-                      ? ` · الحلقة ${toArabicDigits(currentQuestion.episodeId)}`
-                      : ""}
-                  </p>
+                  <div className="mb-2.5 flex items-center gap-2 text-xs font-semibold text-muted">
+                    <BookOpen className="size-3.5 text-gold" aria-hidden="true" />
+                    <span>
+                      الفصل {toArabicDigits(currentQuestion.chapterId)}
+                      {currentQuestion.episodeId
+                        ? ` • الحلقة ${toArabicDigits(currentQuestion.episodeId)}`
+                        : ""}
+                    </span>
+                  </div>
                   <h2 className="font-display text-xl leading-relaxed font-bold text-heading sm:text-2xl">
                     {currentQuestion.question}
                   </h2>
@@ -393,17 +463,26 @@ export function TheologicalQuiz() {
                     const isCorrectOption = idx === currentQuestion.correctIndex;
 
                     let cardStyle =
-                      "border-border bg-surface hover:border-foreground/30";
+                      "border-border bg-background/60 hover:border-gold hover:bg-gold/[0.06]";
+                    let letterStyle =
+                      "border-gold/40 bg-surface text-heading group-hover:border-gold group-hover:bg-gold/15";
 
                     if (isAnswered) {
                       if (isCorrectOption) {
                         cardStyle =
-                          "border-emerald-600 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950/30";
+                          "border-emerald-600/75 bg-emerald-50/90 shadow-xs dark:border-emerald-400/70 dark:bg-emerald-950/35";
+                        letterStyle =
+                          "border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-night";
                       } else if (isSelected) {
                         cardStyle =
-                          "border-rose-700 bg-rose-50 dark:border-rose-500 dark:bg-rose-950/30";
+                          "border-crimson/75 bg-rose-50/90 shadow-xs dark:border-rose-400/70 dark:bg-rose-950/35";
+                        letterStyle =
+                          "border-crimson bg-crimson text-white dark:border-rose-400 dark:bg-rose-500 dark:text-night";
                       } else {
-                        cardStyle = "border-border bg-surface opacity-50";
+                        cardStyle =
+                          "border-border/60 bg-background/30 opacity-55";
+                        letterStyle =
+                          "border-border bg-surface/60 text-muted";
                       }
                     }
 
@@ -416,22 +495,22 @@ export function TheologicalQuiz() {
                         disabled={isAnswered}
                         onClick={() => handleSelectOption(idx)}
                         className={cn(
-                          "flex w-full items-start gap-3.5 rounded-md border p-4 text-start transition-colors",
-                          !isAnswered ? "cursor-pointer" : "cursor-default",
+                          "group flex w-full items-start gap-3.5 rounded-2xl border p-4 text-start transition-all duration-200",
+                          !isAnswered && "cursor-pointer active:scale-[0.995]",
+                          isAnswered && "cursor-default",
                           cardStyle,
                         )}
                       >
-                        <span className="mt-0.5 flex w-6 shrink-0 items-center justify-center font-display text-lg font-bold text-muted">
+                        <span
+                          className={cn(
+                            "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border font-display text-base font-bold transition-colors",
+                            letterStyle,
+                          )}
+                        >
                           {isAnswered && isCorrectOption ? (
-                            <CheckCircle2
-                              className="size-5 text-emerald-700 dark:text-emerald-400"
-                              aria-hidden="true"
-                            />
+                            <CheckCircle2 className="size-5" aria-hidden="true" />
                           ) : isAnswered && isSelected ? (
-                            <XCircle
-                              className="size-5 text-rose-700 dark:text-rose-400"
-                              aria-hidden="true"
-                            />
+                            <XCircle className="size-5" aria-hidden="true" />
                           ) : (
                             OPTION_LETTERS[idx]
                           )}
@@ -449,7 +528,7 @@ export function TheologicalQuiz() {
                             </span>
                           )}
                           {isAnswered && isSelected && !isCorrectOption && (
-                            <span className="mt-1.5 inline-block text-xs font-bold text-rose-800 dark:text-rose-300">
+                            <span className="mt-1.5 inline-block text-xs font-bold text-crimson dark:text-rose-300">
                               إجابتك المختارة
                             </span>
                           )}
@@ -459,50 +538,82 @@ export function TheologicalQuiz() {
                   })}
                 </div>
 
-                {/* Editorial Orthodox Feedback Block */}
-                {isAnswered && (
-                  <div
-                    className={cn(
-                      "mt-7 border-s-2 ps-5",
-                      isCurrentCorrect
-                        ? "border-emerald-600 dark:border-emerald-400"
-                        : "border-burgundy dark:border-rose-400",
-                    )}
-                    role="status"
-                    aria-live="polite"
-                  >
-                    <h3
+                {/* Editorial Orthodox Feedback Box */}
+                <AnimatePresence>
+                  {isAnswered && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                       className={cn(
-                        "font-sans text-base font-bold",
+                        "mt-7 rounded-2xl border border-s-4 p-5 sm:p-6",
                         isCurrentCorrect
-                          ? "text-emerald-800 dark:text-emerald-300"
-                          : "text-burgundy dark:text-rose-300",
+                          ? "border-emerald-600/35 border-s-emerald-600 bg-emerald-50/60 dark:border-emerald-400/25 dark:border-s-emerald-400 dark:bg-emerald-950/20"
+                          : "border-crimson/35 border-s-crimson bg-crimson/[0.04] dark:border-rose-400/25 dark:border-s-rose-400 dark:bg-rose-950/20",
                       )}
+                      role="status"
+                      aria-live="polite"
                     >
-                      {isCurrentCorrect
-                        ? "إجابة صحيحة — أحسنت!"
-                        : "إجابة غير دقيقة — إليك التوضيح الأرثوذكسي"}
-                    </h3>
+                      <div className="flex items-center gap-2.5">
+                        {isCurrentCorrect ? (
+                          <CheckCircle2
+                            className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <XCircle
+                            className="size-5 shrink-0 text-crimson dark:text-rose-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <h3
+                          className={cn(
+                            "font-sans text-base font-bold",
+                            isCurrentCorrect
+                              ? "text-emerald-800 dark:text-emerald-300"
+                              : "text-crimson dark:text-rose-300",
+                          )}
+                        >
+                          {isCurrentCorrect
+                            ? "إجابة صحيحة — أحسنت!"
+                            : "إجابة غير دقيقة — إليك التوضيح الأرثوذكسي"}
+                        </h3>
+                      </div>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-foreground sm:text-base">
-                      {currentQuestion.explanation}
-                    </p>
+                      <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-base">
+                        {currentQuestion.explanation}
+                      </p>
 
-                    <div className="mt-4">
-                      <VerseCard reference={currentQuestion.reference} compact />
-                    </div>
+                      <div className="mt-4">
+                        <VerseCard
+                          reference={currentQuestion.reference}
+                          compact
+                        />
+                      </div>
 
-                    <div className="mt-6">
-                      <button
-                        type="button"
-                        onClick={handleNext}
-                        className="btn-primary cursor-pointer"
-                      >
-                        {currentIndex < total - 1 ? "السؤال التالي ←" : "عرض النتيجة ←"}
-                      </button>
-                    </div>
-                  </div>
-                )}
+                      <div className="mt-6 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={handleNext}
+                          className="btn-primary cursor-pointer px-6 py-3 text-sm sm:text-base"
+                        >
+                          {currentIndex < total - 1 ? (
+                            <>
+                              <span>السؤال التالي</span>
+                              <ArrowLeft className="size-4" aria-hidden="true" />
+                            </>
+                          ) : (
+                            <>
+                              <Trophy className="size-4 text-gold-light" aria-hidden="true" />
+                              <span>عرض النتيجة</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             </AnimatePresence>
           </motion.div>
@@ -512,15 +623,21 @@ export function TheologicalQuiz() {
         {phase === "results" && (
           <motion.div
             key="quiz-results"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-8"
           >
             {/* Score Hero Card */}
-            <div className="panel p-6 sm:p-10">
-              <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+            <div className="relative overflow-hidden rounded-3xl border border-gold/40 bg-surface/95 p-6 shadow-md backdrop-blur-xs sm:p-10">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l from-lapis via-gold to-crimson" />
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(198_146_54/0.11),transparent_58%)]"
+                aria-hidden="true"
+              />
+
+              <div className="relative flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
                 {/* Animated Score Ring */}
                 <div className="relative flex shrink-0 items-center justify-center">
                   <svg
@@ -537,7 +654,7 @@ export function TheologicalQuiz() {
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="10"
-                      className="text-border"
+                      className="text-parchment-deep dark:text-night"
                     />
                     <motion.circle
                       cx="82"
@@ -550,7 +667,7 @@ export function TheologicalQuiz() {
                       strokeDasharray={ringCircumference}
                       initial={{ strokeDashoffset: ringCircumference }}
                       animate={{ strokeDashoffset: ringDashOffset }}
-                      transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                       className={tier.ringColorClass}
                     />
                   </svg>
@@ -565,15 +682,21 @@ export function TheologicalQuiz() {
                 </div>
 
                 {/* Tiered Orthodox Message */}
-                <div className="flex-1 text-start">
-                  <p className="eyebrow">{tier.badge}</p>
-                  {isNewBest && (
-                    <p className="mt-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                      رقم قياسي جديد!
-                    </p>
-                  )}
+                <div className="flex-1 text-center md:text-start">
+                  <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-gold/15 px-3.5 py-1 text-xs font-bold text-gold-dark dark:text-gold-light">
+                      <Award className="size-3.5 text-gold" aria-hidden="true" />
+                      {tier.badge}
+                    </span>
+                    {isNewBest && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/15 px-3.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                        <Sparkles className="size-3.5" aria-hidden="true" />
+                        رقم قياسي جديد!
+                      </span>
+                    )}
+                  </div>
 
-                  <h2 className="mt-2 font-display text-2xl font-bold text-heading sm:text-3xl">
+                  <h2 className="mt-3 font-display text-2xl font-bold text-heading sm:text-3xl">
                     {tier.title}
                   </h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
@@ -582,33 +705,59 @@ export function TheologicalQuiz() {
                 </div>
               </div>
 
-              {/* Divided Metrics Row */}
-              <div className="mt-8 grid border-y border-border sm:grid-cols-3">
-                <div className="border-b border-border py-4 sm:border-b-0 sm:pe-5">
-                  <p className="font-display text-2xl font-bold text-emerald-700 dark:text-emerald-400">
-                    {toArabicDigits(score)}
-                  </p>
-                  <p className="text-xs font-semibold text-muted">إجابات صحيحة</p>
+              {/* Metrics Strip */}
+              <div className="relative mt-8 grid gap-3 sm:grid-cols-3">
+                <div className="flex items-center gap-3 rounded-2xl border border-emerald-600/25 bg-emerald-50/60 p-4 dark:border-emerald-400/20 dark:bg-emerald-950/20">
+                  <CheckCircle2
+                    className="size-6 shrink-0 text-emerald-600 dark:text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-display text-xl font-bold text-emerald-800 dark:text-emerald-300">
+                      {toArabicDigits(score)}
+                    </p>
+                    <p className="text-xs font-semibold text-muted">
+                      إجابات صحيحة
+                    </p>
+                  </div>
                 </div>
 
-                <div className="border-b border-border py-4 sm:border-s sm:border-b-0 sm:px-5">
-                  <p className="font-display text-2xl font-bold text-burgundy dark:text-rose-300">
-                    {toArabicDigits(missedCount)}
-                  </p>
-                  <p className="text-xs font-semibold text-muted">تحتاج إلى مراجعة</p>
+                <div className="flex items-center gap-3 rounded-2xl border border-crimson/25 bg-crimson/[0.04] p-4 dark:border-rose-400/20 dark:bg-rose-950/20">
+                  <XCircle
+                    className="size-6 shrink-0 text-crimson dark:text-rose-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-display text-xl font-bold text-crimson dark:text-rose-300">
+                      {toArabicDigits(missedCount)}
+                    </p>
+                    <p className="text-xs font-semibold text-muted">
+                      تحتاج إلى مراجعة
+                    </p>
+                  </div>
                 </div>
 
-                <div className="py-4 sm:border-s sm:ps-5">
-                  <p className="font-display text-2xl font-bold text-gold-dark dark:text-gold">
-                    {toArabicDigits(Math.max(bestScore ?? score, score))} /{" "}
-                    {toArabicDigits(total)}
-                  </p>
-                  <p className="text-xs font-semibold text-muted">أفضل نتيجة محفوظة</p>
+                <div className="flex items-center gap-3 rounded-2xl border border-gold/35 bg-gold/10 p-4">
+                  <Trophy
+                    className="size-6 shrink-0 text-gold-dark dark:text-gold"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-display text-xl font-bold text-gold-dark dark:text-gold-light">
+                      {toArabicDigits(Math.max(bestScore ?? score, score))} /{" "}
+                      {toArabicDigits(total)}
+                    </p>
+                    <p className="text-xs font-semibold text-muted">
+                      أفضل نتيجة محفوظة
+                    </p>
+                  </div>
                 </div>
               </div>
 
+              <OrnamentDivider className="my-7" />
+
               {/* Action Buttons & Quick Links */}
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="relative flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={handleStart}
@@ -619,11 +768,13 @@ export function TheologicalQuiz() {
                 </button>
 
                 <Link href="/course" className="btn-secondary">
-                  الكورس المرئي
+                  <PlayCircle className="size-4 text-gold" aria-hidden="true" />
+                  <span>الكورس المرئي</span>
                 </Link>
 
                 <Link href="/comparisons" className="btn-secondary">
-                  المقارنات اللاهوتية
+                  <Columns2 className="size-4 text-gold" aria-hidden="true" />
+                  <span>المقارنات اللاهوتية</span>
                 </Link>
               </div>
             </div>
@@ -631,142 +782,159 @@ export function TheologicalQuiz() {
             <VerseCard reference={CLOSING_VERSE} />
 
             {/* Collapsible Review Section */}
-            <div className="panel overflow-hidden">
+            <div className="overflow-hidden rounded-3xl border border-gold/30 bg-surface/95 shadow-xs backdrop-blur-xs">
               <button
                 type="button"
                 onClick={() => setReviewOpen((open) => !open)}
                 aria-expanded={reviewOpen}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-5 text-start transition-colors hover:bg-foreground/[0.02] sm:px-7"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-5 text-start transition hover:bg-gold/[0.05] sm:px-7"
               >
-                <div>
-                  <h3 className="font-display text-xl font-bold text-heading">
-                    مراجعة إجاباتك
-                  </h3>
-                  <p className="mt-0.5 text-xs text-muted">
-                    عرض الأسئلة الـ {toArabicDigits(total)} كاملة مع الشرح الأرثوذكسي
-                    والشاهد الكتابي
-                    {missedCount > 0
-                      ? ` (${toArabicDigits(missedCount)} تحتاج مراجعة)`
-                      : " — أجبت عن جميع الأسئلة بنجاح!"}
-                  </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-lapis/10 text-lapis dark:bg-gold/15 dark:text-gold">
+                    <BookOpen className="size-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-heading">
+                      مراجعة إجاباتك
+                    </h3>
+                    <p className="text-xs text-muted">
+                      عرض الأسئلة الـ {toArabicDigits(total)} كاملة مع الشرح
+                      الأرثوذكسي والشاهد الكتابي
+                      {missedCount > 0
+                        ? ` (${toArabicDigits(missedCount)} تحتاج مراجعة)`
+                        : " — أجبت عن جميع الأسئلة بنجاح!"}
+                    </p>
+                  </div>
                 </div>
                 <ChevronDown
                   className={cn(
-                    "size-5 shrink-0 text-gold-dark transition-transform duration-200 dark:text-gold",
+                    "size-5 shrink-0 text-gold transition-transform duration-300",
                     reviewOpen && "rotate-180",
                   )}
                   aria-hidden="true"
                 />
               </button>
 
-              {reviewOpen && (
-                <div className="space-y-5 border-t border-border p-5 sm:p-7">
-                  {missedCount > 0 && (
-                    <div
-                      role="tablist"
-                      aria-label="تصفية مراجعة الأسئلة"
-                      className="flex flex-wrap gap-x-6 gap-y-2 border-b border-border"
-                    >
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={reviewFilter === "all"}
-                        onClick={() => setReviewFilter("all")}
-                        className={cn(
-                          "-mb-px cursor-pointer border-b-2 pb-2 text-xs font-semibold transition-colors sm:text-sm",
-                          reviewFilter === "all"
-                            ? "border-primary text-heading dark:border-gold"
-                            : "border-transparent text-muted hover:text-foreground",
-                        )}
-                      >
-                        الكل ({toArabicDigits(total)})
-                      </button>
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={reviewFilter === "missed"}
-                        onClick={() => setReviewFilter("missed")}
-                        className={cn(
-                          "-mb-px cursor-pointer border-b-2 pb-2 text-xs font-semibold transition-colors sm:text-sm",
-                          reviewFilter === "missed"
-                            ? "border-primary text-heading dark:border-gold"
-                            : "border-transparent text-muted hover:text-foreground",
-                        )}
-                      >
-                        الأسئلة التي أخطأت فيها ({toArabicDigits(missedCount)})
-                      </button>
-                    </div>
-                  )}
-
-                  <ol className="space-y-4">
-                    {reviewItems.map(({ question: q, index, chosen, correct }) => (
-                      <li
-                        key={q.id}
-                        className={cn(
-                          "rounded-md border p-4 sm:p-5",
-                          correct
-                            ? "border-emerald-600/35 bg-emerald-50/40 dark:border-emerald-500/30 dark:bg-emerald-950/15"
-                            : "border-burgundy/40 bg-burgundy/[0.03] dark:border-rose-400/35 dark:bg-rose-950/20",
-                        )}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <span className="font-semibold text-muted">
-                            سؤال {toArabicDigits(index + 1)} · الفصل{" "}
-                            {toArabicDigits(q.chapterId)}
-                          </span>
-                          <span
+              <AnimatePresence initial={false}>
+                {reviewOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden border-t border-border"
+                  >
+                    <div className="space-y-4 p-5 sm:p-7">
+                      {missedCount > 0 && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setReviewFilter("all")}
                             className={cn(
-                              "font-bold",
-                              correct
-                                ? "text-emerald-700 dark:text-emerald-400"
-                                : "text-burgundy dark:text-rose-300",
+                              "cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition",
+                              reviewFilter === "all"
+                                ? "bg-primary text-primary-foreground shadow-xs ring-1 ring-gold/40"
+                                : "border border-border bg-background text-muted hover:border-gold hover:text-foreground",
                             )}
                           >
-                            {correct ? "إجابة صحيحة" : "تحتاج مراجعة"}
-                          </span>
+                            الكل ({toArabicDigits(total)})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setReviewFilter("missed")}
+                            className={cn(
+                              "cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition",
+                              reviewFilter === "missed"
+                                ? "bg-crimson text-parchment shadow-xs dark:bg-rose-600"
+                                : "border border-border bg-background text-muted hover:border-gold hover:text-foreground",
+                            )}
+                          >
+                            الأسئلة التي أخطأت فيها ({toArabicDigits(missedCount)})
+                          </button>
                         </div>
+                      )}
 
-                        <h4 className="mt-2 font-display text-lg font-bold text-heading">
-                          {q.question}
-                        </h4>
-
-                        <div className="mt-3 space-y-2 text-sm">
-                          {!correct && chosen !== null && (
-                            <div className="rounded-md border border-rose-700/30 bg-rose-50/75 px-3.5 py-2.5 text-rose-900 dark:border-rose-400/30 dark:bg-rose-950/30 dark:text-rose-200">
-                              <span className="font-bold">
-                                إجابتك ({OPTION_LETTERS[chosen]}):{" "}
+                      <ol className="space-y-4">
+                        {reviewItems.map(({ question: q, index, chosen, correct }) => (
+                          <li
+                            key={q.id}
+                            className={cn(
+                              "rounded-2xl border p-4 sm:p-5",
+                              correct
+                                ? "border-emerald-600/30 bg-emerald-50/35 dark:border-emerald-400/20 dark:bg-emerald-950/15"
+                                : "border-crimson/35 bg-crimson/[0.04] dark:border-rose-400/35 dark:bg-rose-950/20",
+                            )}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-muted">
+                                سؤال {toArabicDigits(index + 1)} • الفصل{" "}
+                                {toArabicDigits(q.chapterId)}
                               </span>
-                              <span>{q.options[chosen]}</span>
+                              <span
+                                className={cn(
+                                  "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold",
+                                  correct
+                                    ? "bg-emerald-600/15 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                                    : "bg-crimson/15 text-crimson dark:bg-rose-500/25 dark:text-rose-200",
+                                )}
+                              >
+                                {correct ? (
+                                  <>
+                                    <CheckCircle2 className="size-3.5" aria-hidden="true" />
+                                    إجابة صحيحة
+                                  </>
+                                ) : (
+                                  <>
+                                    <XCircle className="size-3.5" aria-hidden="true" />
+                                    تحتاج مراجعة
+                                  </>
+                                )}
+                              </span>
                             </div>
-                          )}
 
-                          <div className="rounded-md border border-emerald-600/35 bg-emerald-50/75 px-3.5 py-2.5 text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-950/30 dark:text-emerald-200">
-                            <span className="font-bold">
-                              الإجابة الصحيحة ({OPTION_LETTERS[q.correctIndex]}):{" "}
-                            </span>
-                            <span>{q.options[q.correctIndex]}</span>
-                          </div>
-                        </div>
+                            <h4 className="mt-2 font-display text-lg font-bold text-heading">
+                              {q.question}
+                            </h4>
 
-                        <p className="mt-3 text-sm leading-relaxed text-foreground">
-                          {q.explanation}
-                        </p>
+                            <div className="mt-3 space-y-2 text-sm">
+                              {!correct && chosen !== null && (
+                                <div className="rounded-xl border border-crimson/30 bg-rose-50/80 px-3.5 py-2.5 text-rose-900 dark:border-rose-400/30 dark:bg-rose-950/30 dark:text-rose-200">
+                                  <span className="font-bold">
+                                    إجابتك ({OPTION_LETTERS[chosen]}):{" "}
+                                  </span>
+                                  <span>{q.options[chosen]}</span>
+                                </div>
+                              )}
 
-                        <div className="mt-3 border-s-2 border-gold ps-3.5">
-                          {q.reference.text && (
-                            <p className="font-display text-base leading-relaxed text-foreground">
-                              «{q.reference.text}»
+                              <div className="rounded-xl border border-emerald-600/35 bg-emerald-50/80 px-3.5 py-2.5 text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-950/30 dark:text-emerald-200">
+                                <span className="font-bold">
+                                  الإجابة الصحيحة ({OPTION_LETTERS[q.correctIndex]}):{" "}
+                                </span>
+                                <span>{q.options[q.correctIndex]}</span>
+                              </div>
+                            </div>
+
+                            <p className="mt-3 text-sm leading-relaxed text-foreground">
+                              {q.explanation}
                             </p>
-                          )}
-                          <p className="mt-1 text-xs font-semibold text-muted">
-                            — {formatBibleRef(q.reference)}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
+
+                            <div className="mt-3 rounded-xl border border-gold/25 border-s-[3px] border-s-gold bg-surface/90 px-4 py-2.5">
+                              {q.reference.text && (
+                                <p className="font-display text-base leading-relaxed text-foreground">
+                                  «{q.reference.text}»
+                                </p>
+                              )}
+                              <p className="verse-ref mt-1">
+                                — {formatBibleRef(q.reference)}
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </motion.div>
         )}

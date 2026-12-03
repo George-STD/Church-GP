@@ -3,19 +3,37 @@
 /* Class-based dark mode: <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ───────────── Brand palette (static) ───────────── */
+/* ───────────── Brand palette: Alexandrian Lapis, Burnished Gold & Liturgical Crimson ───────────── */
 @theme {
-  --color-parchment: #faf7f2;
-  --color-parchment-deep: #f1eadf;
-  --color-burgundy: #6b1d1d;
-  --color-burgundy-light: #8e2e2e;
-  --color-burgundy-dark: #4a1212;
-  --color-gold: #c59b43;
-  --color-gold-light: #ddbf7a;
-  --color-gold-dark: #9c7a2f;
-  --color-ink: #1a1f2e;
-  --color-night: #121318;
-  --color-night-elevated: #1b1d24;
+  --color-parchment: #faf6ee;
+  --color-parchment-deep: #f0e8d8;
+  --color-lapis: #193763;
+  --color-lapis-light: #254f8c;
+  --color-lapis-dark: #0f2342;
+  --color-crimson: #8b2332;
+  --color-crimson-light: #ab3445;
+  --color-crimson-dark: #5e1520;
+  /* Legacy alias mapped harmoniously to crimson rubric accent */
+  --color-burgundy: #8b2332;
+  --color-burgundy-light: #ab3445;
+  --color-burgundy-dark: #5e1520;
+  --color-gold: #c69236;
+  --color-gold-light: #e6c275;
+  --color-gold-dark: #8e6319;
+  --color-ink: #132036;
+  --color-night: #0b111d;
+  --color-night-elevated: #131c2e;
+
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
 }
 
 /* ───────────── Semantic tokens (switch with theme) ───────────── */
@@ -35,28 +53,28 @@
 }
 
 :root {
-  --background: #faf7f2;
-  --foreground: #1a1f2e;
-  --surface: #ffffff;
-  --muted: #5b5f6b;
-  --border: #e3d9c6;
-  --heading: #6b1d1d;
-  --primary: #6b1d1d;
-  --primary-foreground: #faf7f2;
-  --accent: #c59b43;
+  --background: #faf6ee;
+  --foreground: #172033;
+  --surface: #fffdf9;
+  --muted: #535e73;
+  --border: rgb(198 146 54 / 0.28);
+  --heading: #16325b;
+  --primary: #193763;
+  --primary-foreground: #faf6ee;
+  --accent: #c69236;
   color-scheme: light;
 }
 
 .dark {
-  --background: #121318;
-  --foreground: #ede6d9;
-  --surface: #1b1d24;
-  --muted: #a7a29a;
-  --border: #2c2d34;
-  --heading: #ddbf7a;
-  --primary: #7e2626;
-  --primary-foreground: #faf7f2;
-  --accent: #c59b43;
+  --background: #0b111d;
+  --foreground: #f0e8d8;
+  --surface: #131c2e;
+  --muted: #9ea9be;
+  --border: rgb(217 167 74 / 0.22);
+  --heading: #e8c574;
+  --primary: #234b82;
+  --primary-foreground: #faf6ee;
+  --accent: #d9a74a;
   color-scheme: dark;
 }
 
@@ -69,9 +87,22 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     min-height: 100dvh;
+    /* Subtle illuminated manuscript ambient radiance */
+    background-image:
+      radial-gradient(circle at 86% -8%, rgb(198 146 54 / 0.12), transparent 44%),
+      radial-gradient(circle at 6% 108%, rgb(25 55 99 / 0.08), transparent 42%),
+      radial-gradient(circle at 50% 45%, rgb(139 35 50 / 0.025), transparent 55%);
+    background-attachment: fixed;
     transition:
       background-color 0.3s ease,
       color 0.3s ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 84% -10%, rgb(217 167 74 / 0.09), transparent 42%),
+      radial-gradient(circle at 10% 108%, rgb(37 79 140 / 0.18), transparent 46%),
+      radial-gradient(circle at 50% 40%, rgb(139 35 50 / 0.05), transparent 50%);
   }
 
   h1,
@@ -83,7 +114,7 @@
   }
 
   ::selection {
-    background: rgb(197 155 67 / 0.35);
+    background: rgb(198 146 54 / 0.32);
     color: inherit;
   }
 
@@ -101,31 +132,41 @@
   }
 
   .verse-ref {
-    @apply font-sans text-sm font-semibold text-gold-dark dark:text-gold;
+    @apply font-sans text-sm font-semibold text-gold-dark dark:text-gold-light;
   }
 
   .eyebrow {
-    @apply text-[13px] font-semibold text-gold-dark dark:text-gold;
+    @apply text-xs font-bold tracking-wide text-gold-dark sm:text-sm dark:text-gold;
+  }
+
+  /* Subtle Coptic manuscript geometric dot pattern */
+  .sanctuary-pattern {
+    background-image: radial-gradient(rgb(198 146 54 / 0.18) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dark .sanctuary-pattern {
+    background-image: radial-gradient(rgb(230 194 117 / 0.1) 1px, transparent 1px);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-burgundy-light;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-lapis via-lapis to-lapis-light px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-md ring-1 ring-gold/45 transition-all duration-200 hover:-translate-y-0.5 hover:from-lapis-light hover:to-lapis hover:shadow-lg dark:from-primary dark:via-primary dark:to-lapis-light;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-foreground/20 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/40 hover:bg-foreground/[0.03];
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 bg-surface/90 px-6 py-2.5 text-sm font-bold text-heading shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10 hover:shadow-sm;
   }
 
   .text-link {
-    @apply font-semibold text-heading underline decoration-gold/60 underline-offset-4 transition-colors hover:decoration-current dark:text-gold-light;
+    @apply font-bold text-gold-dark underline decoration-gold/55 underline-offset-4 transition-colors hover:text-heading hover:decoration-current dark:text-gold-light;
   }
 
   .tag {
-    @apply inline-flex items-center rounded-sm border border-border px-2 py-0.5 text-xs text-muted;
+    @apply inline-flex items-center rounded-full border border-gold/30 bg-parchment-deep/55 px-2.5 py-0.5 text-xs font-semibold text-muted dark:bg-night/80;
   }
 
   .panel {
-    @apply rounded-lg border border-border bg-surface;
+    @apply rounded-3xl border border-border bg-surface/95 shadow-xs backdrop-blur-xs;
   }
 }
 

@@ -2,12 +2,30 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
-import { Check, Copy, Maximize2, Minimize2, QrCode } from "lucide-react";
+import {
+  ArrowUpLeft,
+  BookOpen,
+  Check,
+  Columns2,
+  Copy,
+  ExternalLink,
+  FileText,
+  ListChecks,
+  Maximize2,
+  Milestone,
+  Minimize2,
+  PlayCircle,
+  Presentation,
+  QrCode,
+  type LucideIcon,
+} from "lucide-react";
 import { RESEARCH_PDF_DRIVE_URL } from "@/data/videoLinks";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CopticCross } from "@/components/ui/CopticCross";
+import { OrnamentDivider } from "@/components/ui/OrnamentDivider";
 
 interface QrTarget {
   id: string;
@@ -27,7 +45,7 @@ const QR_TARGETS: readonly [QrTarget, QrTarget, QrTarget, QrTarget] = [
     id: "course",
     label: "الكورس المرئي",
     path: "/course",
-    hint: "٢٧ حلقة مرئية موزعة على ٦ وحدات",
+    hint: "٢٥ حلقة مرئية موزعة على ٦ وحدات مع مراجع كل حلقة",
   },
   {
     id: "timeline",
@@ -47,33 +65,47 @@ interface DemoCardItem {
   href: string;
   title: string;
   subtitle: string;
+  badge: string;
+  icon: LucideIcon;
+  accent?: boolean;
 }
 
 const DEMO_CARDS: DemoCardItem[] = [
   {
     href: "/course",
     title: "الكورس المرئي",
-    subtitle: "٢٧ حلقة مرئية موزعة على ٦ وحدات مع الملخصات والآيات المحورية",
+    subtitle: "عرض الحلقات المرئية والملخصات والآيات المحورية ومراجع كل حلقة",
+    badge: "٢٥ حلقة • ٦ وحدات",
+    icon: PlayCircle,
+    accent: true,
   },
   {
     href: "/timeline",
     title: "الخط الزمني",
-    subtitle: "استعراض مرتّب زمنياً لجميع ظهورات يهوه عبر العهد القديم",
+    subtitle: "استعراض بانورامي مرتّب زمنياً لجميع ظهورات يهوه في العهد القديم",
+    badge: "٣١ محطة كتابية",
+    icon: Milestone,
   },
   {
     href: "/comparisons",
     title: "المقارنات اللاهوتية",
-    subtitle: "مقارنات دقيقة وإيضاحات عقائدية أرثوذكسية موثّقة",
+    subtitle: "مقارنات دقيقة وإيضاحات عقائدية أرثوذكسية لأبرز الإشكاليات",
+    badge: "جداول وإيضاحات",
+    icon: Columns2,
   },
   {
     href: "/research",
     title: "البحث المكتوب",
-    subtitle: "قراءة وبحث فوري داخل ٢٤ فصلاً بحثياً و٧ مراجع موثّقة",
+    subtitle: "قراءة وبحث فوري داخل النص الكامل الموثّق بالكتاب وأقوال الآباء",
+    badge: "٢٤ فصلاً بحثياً",
+    icon: BookOpen,
   },
   {
     href: "/quiz",
     title: "اختبر فهمك",
-    subtitle: "مسابقة تفاعلية من ١٥ سؤالاً أرثوذكسياً لمشاركة الحضور",
+    subtitle: "مسابقة تفاعلية مباشرة مع الحضور واللجنة مع التفسير الفوري",
+    badge: "١٥ سؤالاً أرثوذكسياً",
+    icon: ListChecks,
   },
 ];
 
@@ -174,39 +206,69 @@ export function PresentationHub() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      {/* Presenter Toolbar Row */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="eyebrow">وضع العرض التقديمي والمناقشة</p>
-
-        <button
-          type="button"
-          onClick={handleToggleFullscreen}
-          className="btn-secondary cursor-pointer px-3.5 py-1.5 text-xs"
-        >
-          {isFullscreen ? (
-            <>
-              <Minimize2 className="size-3.5 text-gold-dark dark:text-gold" aria-hidden="true" />
-              <span>إنهاء ملء الشاشة</span>
-            </>
-          ) : (
-            <>
-              <Maximize2 className="size-3.5 text-gold-dark dark:text-gold" aria-hidden="true" />
-              <span>عرض بملء الشاشة</span>
-            </>
-          )}
-        </button>
-      </div>
-
       {/* ─────────────── Ceremonial Church & Project Header ─────────────── */}
-      <header className="border-y border-border py-10 text-center">
-        <div className="mx-auto max-w-4xl">
-          <CopticCross className="mx-auto mb-4 size-8 text-burgundy dark:text-gold" />
+      <motion.header
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="relative overflow-hidden rounded-3xl border border-gold/45 bg-surface/95 px-5 py-8 shadow-md backdrop-blur-xs sm:px-10 sm:py-11"
+      >
+        {/* Top illuminated bar & inner double gold frame */}
+        <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l from-lapis via-gold to-crimson" />
+        <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/25" />
 
-          <p className="eyebrow sm:text-sm">بطريركية الأقباط الأرثوذكس</p>
+        {/* Subtle radial sanctuary radiance */}
+        <div
+          className="pointer-events-none absolute inset-0 sanctuary-pattern opacity-45"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(198_146_54/0.14),transparent_62%)]"
+          aria-hidden="true"
+        />
+
+        {/* Presenter Toolbar Row */}
+        <div className="relative mb-6 flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/12 px-3.5 py-1 text-xs font-bold text-gold-dark dark:text-gold-light">
+            <Presentation className="size-3.5 text-gold" aria-hidden="true" />
+            <span>وضع العرض التقديمي والمناقشة</span>
+          </span>
+
+          <button
+            type="button"
+            onClick={handleToggleFullscreen}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background/85 px-3.5 py-1.5 text-xs font-semibold text-muted transition hover:border-gold hover:text-heading"
+          >
+            {isFullscreen ? (
+              <>
+                <Minimize2 className="size-3.5 text-gold" aria-hidden="true" />
+                <span>إنهاء ملء الشاشة</span>
+              </>
+            ) : (
+              <>
+                <Maximize2 className="size-3.5 text-gold" aria-hidden="true" />
+                <span>عرض بملء الشاشة</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Centered Ecclesiastical Framing */}
+        <div className="relative mx-auto max-w-4xl text-center">
+          <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-lapis to-lapis-dark text-gold shadow-md ring-2 ring-gold/50">
+            <CopticCross className="size-8" />
+          </div>
+
+          <p className="text-sm font-bold tracking-wide text-gold-dark sm:text-base dark:text-gold">
+            بطريركية الأقباط الأرثوذكس
+          </p>
           <p className="mt-1 font-display text-lg font-bold text-foreground sm:text-xl">
             {SITE.church} ب{SITE.location}
           </p>
-          <p className="mt-1 text-sm text-muted">مشروع تخرج {SITE.program}</p>
+
+          <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-crimson/10 px-4 py-1 text-xs font-bold text-crimson ring-1 ring-crimson/25 sm:text-sm dark:bg-gold/12 dark:text-gold-light dark:ring-gold/30">
+            <span>مشروع تخرج {SITE.program}</span>
+          </div>
 
           <h1 className="mt-5 font-display text-4xl leading-tight font-bold text-heading sm:text-5xl lg:text-6xl">
             {SITE.title}
@@ -218,34 +280,62 @@ export function PresentationHub() {
             {SITE.titleEn}
           </p>
 
-          <p className="mt-6 font-display text-2xl font-bold text-heading">
-            إعداد: {SITE.researchers.join(" و ")}
-          </p>
+          <OrnamentDivider className="mx-auto my-6 max-w-md" />
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base sm:text-lg">
+            <span className="text-muted">إعداد الخادمين:</span>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              {SITE.researchers.map((name, i) => (
+                <span key={name} className="inline-flex items-center gap-2.5">
+                  <span className="rounded-xl border border-gold/40 bg-background/90 px-4 py-1 font-display text-lg font-bold text-heading shadow-2xs sm:text-xl">
+                    {name}
+                  </span>
+                  {i < SITE.researchers.length - 1 && (
+                    <span className="font-display text-gold" aria-hidden="true">
+                      و
+                    </span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* ─────────────── Main Presentation Grid (QR + Demo Hub) ─────────────── */}
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-12">
         {/* Right Column (Start in RTL): Scannable QR Hub */}
-        <section
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           aria-labelledby="qr-hub-heading"
-          className="panel p-6 sm:p-7 lg:col-span-5"
+          className="relative overflow-hidden rounded-3xl border border-gold/35 bg-surface/95 p-6 shadow-sm backdrop-blur-xs sm:p-7 lg:col-span-5"
         >
-          <div>
-            <h2
-              id="qr-hub-heading"
-              className="font-display text-2xl font-bold text-heading"
-            >
-              تفاعل الحضور المباشر
-            </h2>
-            <p className="mt-1 text-xs text-muted">
-              امسح الرمز بكاميرا الهاتف لفتح القسم فوراً
-            </p>
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-gold via-lapis to-crimson" />
+
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-lapis to-lapis-dark text-gold shadow-xs ring-1 ring-gold/45">
+                <QrCode className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2
+                  id="qr-hub-heading"
+                  className="font-display text-2xl font-bold text-heading"
+                >
+                  تفاعل الحضور المباشر
+                </h2>
+                <p className="text-xs text-muted">
+                  امسح الرمز بكاميرا الهاتف لفتح القسم فوراً
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Quick QR Target Segmented Switcher */}
+          {/* Quick QR Target Switcher Pills */}
           <div
-            className="mt-5 inline-flex w-full overflow-hidden rounded-md border border-border"
+            className="mt-5 flex flex-wrap gap-2"
             role="tablist"
             aria-label="اختيار صفحة رمز الاستجابة السريعة"
           >
@@ -259,10 +349,10 @@ export function PresentationHub() {
                   aria-selected={isActive}
                   onClick={() => setActiveTargetId(target.id)}
                   className={cn(
-                    "flex-1 cursor-pointer border-s border-border px-2.5 py-2 text-xs font-semibold transition-colors first:border-s-0 sm:text-sm",
+                    "cursor-pointer rounded-full px-3.5 py-2 text-xs font-bold transition-all sm:text-sm",
                     isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-surface text-muted hover:text-heading",
+                      ? "bg-primary text-primary-foreground shadow-sm ring-1 ring-gold/60"
+                      : "border border-border bg-background/80 text-muted hover:border-gold hover:text-heading",
                   )}
                 >
                   {target.label}
@@ -273,29 +363,43 @@ export function PresentationHub() {
 
           {/* High-Contrast White Framed QR Card (Scans reliably in Light & Dark Modes) */}
           <div className="mt-6 flex flex-col items-center">
-            <div className="rounded-lg border border-border bg-white p-5 text-ink">
-              {baseUrl ? (
-                <QRCodeSVG
-                  value={targetUrl}
-                  size={232}
-                  level="M"
-                  marginSize={2}
-                  bgColor="#ffffff"
-                  fgColor="#121318"
-                  title={`رمز QR لصفحة ${activeTarget.label}`}
-                />
-              ) : (
-                <div
-                  className="flex size-[232px] items-center justify-center rounded-md bg-parchment/70 text-ink/50"
-                  aria-label="جاري تجهيز رمز QR"
+            <div className="rounded-3xl bg-white p-5 text-ink shadow-lg ring-2 ring-gold/65 sm:p-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTarget.id}
+                  initial={{ opacity: 0.4, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.4, scale: 0.96 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex flex-col items-center"
                 >
-                  <QrCode className="size-16 opacity-40" />
-                </div>
-              )}
+                  {baseUrl ? (
+                    <QRCodeSVG
+                      value={targetUrl}
+                      size={232}
+                      level="M"
+                      marginSize={2}
+                      bgColor="#ffffff"
+                      fgColor="#0f2342"
+                      title={`رمز QR لصفحة ${activeTarget.label}`}
+                    />
+                  ) : (
+                    <div
+                      className="flex size-[232px] items-center justify-center rounded-xl bg-parchment/70 text-ink/50"
+                      aria-label="جاري تجهيز رمز QR"
+                    >
+                      <QrCode className="size-16 opacity-40" />
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
 
-              <p className="mt-3 border-t border-border pt-2.5 text-center font-display text-base font-bold text-burgundy">
-                {activeTarget.label}
-              </p>
+              <div className="mt-3.5 flex items-center justify-center gap-2 border-t border-gold/30 pt-3 text-center">
+                <CopticCross className="size-4 text-lapis" />
+                <span className="font-display text-base font-bold text-lapis">
+                  {activeTarget.label}
+                </span>
+              </div>
             </div>
 
             <p className="mt-4 text-center text-sm text-muted">
@@ -306,7 +410,7 @@ export function PresentationHub() {
           {/* URL Display + Copy Button */}
           <div className="mt-5 space-y-3">
             <div
-              className="truncate rounded-md border border-border bg-background px-3.5 py-2.5 text-center font-mono text-xs text-foreground sm:text-sm"
+              className="truncate rounded-xl border border-border bg-background/90 px-3.5 py-2.5 text-center font-mono text-xs text-foreground sm:text-sm"
               dir="ltr"
               title={targetUrl}
             >
@@ -318,9 +422,9 @@ export function PresentationHub() {
                 type="button"
                 onClick={handleCopyUrl}
                 className={cn(
-                  "flex-1 cursor-pointer",
+                  "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold shadow-sm transition-all",
                   copiedLabel
-                    ? "btn-primary bg-emerald-600 text-white hover:bg-emerald-700"
+                    ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-night"
                     : "btn-primary",
                 )}
               >
@@ -337,15 +441,22 @@ export function PresentationHub() {
                 )}
               </button>
 
-              <Link href={activeTarget.path} className="btn-secondary">
-                فتح
+              <Link
+                href={activeTarget.path}
+                className="btn-secondary px-4 py-3 text-sm"
+              >
+                <span>فتح</span>
+                <ArrowUpLeft className="size-4 text-gold" aria-hidden="true" />
               </Link>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Left Column (End in RTL): One-Click Demo Launch Board */}
-        <section
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           aria-labelledby="demo-board-heading"
           className="space-y-5 lg:col-span-7"
         >
@@ -365,27 +476,47 @@ export function PresentationHub() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {DEMO_CARDS.map((card) => (
-              <Link
-                key={card.href}
-                href={card.href}
-                className="panel flex flex-col justify-between p-5 transition-colors hover:border-foreground/30"
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-2xl font-bold text-heading">
+            {DEMO_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className={cn(
+                    "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-md",
+                    card.accent
+                      ? "border-gold/45 bg-gradient-to-bl from-lapis/[0.07] via-surface to-surface dark:from-lapis/[0.22] dark:via-surface dark:to-surface"
+                      : "border-border bg-surface/95",
+                  )}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-lapis to-lapis-dark text-gold shadow-xs ring-1 ring-gold/40 transition-transform duration-200 group-hover:scale-105">
+                        <Icon className="size-6" aria-hidden="true" />
+                      </span>
+                      <span className="inline-flex items-center rounded-full border border-gold/35 bg-gold/10 px-2.5 py-1 text-xs font-bold text-gold-dark dark:text-gold-light">
+                        {card.badge}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 font-display text-2xl font-bold text-heading transition-colors group-hover:text-lapis-light dark:group-hover:text-gold-light">
                       {card.title}
                     </h3>
-                    <span className="shrink-0 text-sm text-muted" aria-hidden="true">
-                      ←
-                    </span>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                      {card.subtitle}
+                    </p>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {card.subtitle}
-                  </p>
-                </div>
-              </Link>
-            ))}
+
+                  <div className="mt-5 flex items-center justify-between border-t border-border/70 pt-3 text-xs font-bold text-gold-dark dark:text-gold">
+                    <span>انتقال مباشر</span>
+                    <ArrowUpLeft
+                      className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
+              );
+            })}
 
             {/* Research PDF Card (wired to RESEARCH_PDF_DRIVE_URL) */}
             {pdfUrl ? (
@@ -393,59 +524,90 @@ export function PresentationHub() {
                 href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="panel flex flex-col justify-between p-5 transition-colors hover:border-foreground/30"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gold/50 bg-gradient-to-bl from-gold/14 via-surface to-surface p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
               >
                 <div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-2xl font-bold text-heading">
-                      نسخة البحث PDF
-                    </h3>
-                    <span className="shrink-0 text-sm text-muted" aria-hidden="true">
-                      ←
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-gold/20 text-gold-dark ring-1 ring-gold/45 transition-transform duration-200 group-hover:scale-105 dark:text-gold-light">
+                      <FileText className="size-6" aria-hidden="true" />
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-crimson px-2.5 py-1 text-xs font-bold text-parchment">
+                      PDF جاهز
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+
+                  <h3 className="mt-4 font-display text-2xl font-bold text-heading">
+                    نسخة البحث PDF
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
                     تحميل أو استعراض النسخة المنسّقة الكاملة من بحث التخرج عبر
                     Google Drive
                   </p>
                 </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-gold/25 pt-3 text-xs font-bold text-gold-dark dark:text-gold">
+                  <span>فتح نسخة PDF</span>
+                  <ExternalLink
+                    className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
               </a>
             ) : (
-              <div className="flex flex-col justify-between rounded-lg border border-dashed border-border bg-surface p-5">
+              <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-gold/45 bg-surface/85 p-5">
                 <div>
-                  <h3 className="font-display text-2xl font-bold text-heading">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-gold/12 text-gold-dark ring-1 ring-gold/30 dark:text-gold">
+                      <FileText className="size-6" aria-hidden="true" />
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-border bg-background px-2.5 py-1 text-xs font-semibold text-muted">
+                      قيد الإدراج
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-2xl font-bold text-heading">
                     نسخة البحث PDF
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
                     سيُفعَّل رابط التحميل المباشر فور إضافة رابط ملف Google Drive
                     في إعدادات المشروع.
                   </p>
                 </div>
 
-                <div className="mt-4">
-                  <Link href="/research" className="text-link text-xs">
-                    تصفح البحث الإلكتروني الكامل الآن
+                <div className="mt-5 flex items-center justify-between border-t border-border/70 pt-3">
+                  <Link
+                    href="/research"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-dark transition hover:text-heading dark:text-gold dark:hover:text-gold-light"
+                  >
+                    <span>تصفح البحث الإلكتروني الكامل الآن</span>
+                    <ArrowUpLeft className="size-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
             )}
           </div>
-        </section>
+        </motion.section>
       </div>
 
       {/* ─────────────── Copied Toast Notification ─────────────── */}
-      {copiedLabel && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-md border border-border bg-ink px-5 py-3 text-sm font-semibold text-parchment shadow-lg dark:bg-night-elevated"
-        >
-          <span className="flex size-5 items-center justify-center rounded-full bg-emerald-500 text-night">
-            <Check className="size-3.5" aria-hidden="true" />
-          </span>
-          <span>تم نسخ رابط «{copiedLabel}» بنجاح</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {copiedLabel && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.22 }}
+            className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-gold/50 bg-lapis-dark px-5 py-3 text-sm font-bold text-parchment shadow-xl dark:bg-night-elevated"
+          >
+            <span className="flex size-6 items-center justify-center rounded-full bg-emerald-500 text-night">
+              <Check className="size-4" aria-hidden="true" />
+            </span>
+            <span>تم نسخ رابط «{copiedLabel}» بنجاح</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

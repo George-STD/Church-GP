@@ -1,11 +1,22 @@
-import type { ComponentProps } from "react";
+"use client";
 
-interface RevealProps extends ComponentProps<"div"> {
+import { motion, type HTMLMotionProps } from "framer-motion";
+
+interface RevealProps extends HTMLMotionProps<"div"> {
   delay?: number;
 }
 
-/** Plain container wrapper without scroll-entrance animation. */
-export function Reveal({ delay: _delay, children, ...rest }: RevealProps) {
-  void _delay;
-  return <div {...rest}>{children}</div>;
+/** Smooth fade-up on scroll into view. Usable from Server Components. */
+export function Reveal({ delay = 0, children, ...rest }: RevealProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
 }

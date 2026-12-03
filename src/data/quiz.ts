@@ -35,12 +35,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: [
       "الظهورات كانت للآب وحده، أما التجسد فكان للابن",
       "لا يوجد فرق بينهما، فالظهورات تُعد تجسدات متكررة قبل التجسد",
-      "الظهورات هيئات مرئية مؤقتة تنتهي بانتهاء الغاية منها دون اتحاد بطبيعة بشرية، أما التجسد فاتحاد أقنومي حقيقي ودائم بطبيعة بشرية كاملة من العذراء",
+      "الظهورات هيئات مرئية مؤقتة تنتهي بانتهاء الغاية منها دون اتحاد بطبيعة بشرية، أما التجسد فاتحاد الله الكلمة بطبيعة بشرية كاملة من العذراء بغير اختلاط ولا امتزاج ولا تغيير",
       "الظهورات كانت خيالات ذهنية غير حقيقية، أما التجسد فكان منظوراً",
     ],
     correctIndex: 2,
     explanation:
-      "كانت ظهورات العهد القديم حقيقية لكنها مؤقتة بلا اتحاد بطبيعة بشرية، أما في ملء الزمان فاتحد الكلمة بجسد لحمي حقيقي من العذراء مريم اتحاداً أقنومياً دائماً لا يخلعه إلى الأبد.",
+      "كانت ظهورات العهد القديم حقيقية لكنها مؤقتة بلا اتحاد بطبيعة بشرية، أما في ملء الزمان فاتحد الله الكلمة بجسد لحمي حقيقي ونفس عاقلة من القديسة العذراء مريم اتحاداً بغير اختلاط ولا امتزاج ولا تغيير، ولم يفارق لاهوته ناسوته لحظة واحدة ولا طرفة عين.",
     reference: {
       book: "يوحنا",
       chapter: 1,
@@ -143,7 +143,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "hard",
     chapterId: 7,
-    episodeId: 12,
+    episodeId: 11,
   },
   {
     id: 7,
@@ -166,7 +166,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "easy",
     chapterId: 9,
-    episodeId: 13,
+    episodeId: 12,
   },
   {
     id: 8,
@@ -212,7 +212,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "hard",
     chapterId: 12,
-    episodeId: 17,
+    episodeId: 16,
   },
   {
     id: 10,
@@ -235,7 +235,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "easy",
     chapterId: 12,
-    episodeId: 19,
+    episodeId: 17,
   },
   {
     id: 11,
@@ -255,7 +255,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       chapter: 5,
       verseStart: 14,
       verseEnd: 15,
-      text: "فَسَقَطَ يَشُوعُ عَلَى وَجْهِهِ إِلَى الأَرْضِ وَسَجَدَ... فَقَالَ رَئِيسُ جُنْدِ الرَّبِّ لِيَشُوعَ: اخْلَعْ نَعْلَكَ مِنْ رِجْلِكَ، لأَنَّ الْمَوْضِعَ الَّذِي أَنْتَ وَاقِفٌ عَلَيْهِ هُوَ مُقَدَّسٌ.",
+      text: "فَسَقَطَ يَشُوعُ عَلَى وَجْهِهِ إِلَى الأَرْضِ وَسَجَدَ... فَقَالَ رَئِيسُ جُنْدِ الرَّبِّ لِيَشُوعَ: اخْلَعْ نَعْلَكَ مِنْ رِجْلِكَ، لأَنَّ الْمَكَانَ الَّذِي أَنْتَ وَاقِفٌ عَلَيْهِ هُوَ مُقَدَّسٌ.",
     },
     difficulty: "medium",
     chapterId: 17,
@@ -303,7 +303,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "hard",
     chapterId: 18,
-    episodeId: 23,
+    episodeId: 21,
   },
   {
     id: 14,
@@ -326,7 +326,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "easy",
     chapterId: 19,
-    episodeId: 24,
+    episodeId: 22,
   },
   {
     id: 15,
@@ -349,6 +349,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "medium",
     chapterId: 24,
-    episodeId: 26,
+    episodeId: 24,
   },
 ];

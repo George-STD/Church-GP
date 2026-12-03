@@ -20,7 +20,7 @@ export function CopticCross(props: SVGProps<SVGSVGElement>) {
       <circle cx="7.5" cy="19" r="2.1" />
       <circle cx="7.5" cy="29" r="2.1" />
       {/* Center jewel */}
-      <rect x="21.5" y="21.5" width="5" height="5" transform="rotate(45 24 24)" opacity="0.45" fill="var(--background, #faf7f2)" />
+      <rect x="21.5" y="21.5" width="5" height="5" transform="rotate(45 24 24)" opacity="0.45" fill="var(--background, #faf6ee)" />
     </svg>
   );
 }

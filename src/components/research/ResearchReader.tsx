@@ -5,16 +5,21 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BookMarked,
+  BookOpen,
   ChevronDown,
   Download,
   ExternalLink,
   FileText,
+  Hash,
   List,
+  PlayCircle,
   Search,
+  Sparkles,
   Table2,
   X,
 } from "lucide-react";
 import { renderHighlightedArabic } from "@/components/research/HighlightArabic";
+import { OrnamentDivider } from "@/components/ui/OrnamentDivider";
 import { VerseCard } from "@/components/ui/VerseCard";
 import {
   RESEARCH_CHAPTERS,
@@ -73,10 +78,10 @@ function ResearchTableBlock({
   normalizedQuery: string;
 }) {
   return (
-    <div className="my-5 overflow-hidden rounded-lg border border-border bg-surface">
+    <div className="my-5 overflow-hidden rounded-2xl border border-gold/45 bg-surface shadow-xs">
       {table.caption && (
-        <div className="flex items-center gap-2 border-b border-border bg-parchment-deep/80 px-4 py-3 dark:bg-night">
-          <Table2 className="size-4 shrink-0 text-gold-dark dark:text-gold" />
+        <div className="flex items-center gap-2 border-b border-gold/30 bg-parchment-deep/85 px-4 py-3 dark:bg-night">
+          <Table2 className="size-4 shrink-0 text-gold" aria-hidden="true" />
           <p className="font-display text-base font-bold text-heading">
             {renderHighlightedArabic(table.caption, normalizedQuery)}
           </p>
@@ -86,14 +91,14 @@ function ResearchTableBlock({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[540px] border-collapse text-start text-sm">
           <thead>
-            <tr className="border-b border-border bg-parchment-deep/50 dark:bg-night/80">
+            <tr className="border-b border-gold/30 bg-gold/[0.08] dark:bg-gold/[0.1]">
               {table.headers.map((header, hIdx) => (
                 <th
                   key={hIdx}
                   scope="col"
                   className={cn(
                     "px-4 py-3 text-start font-display text-base font-bold text-heading",
-                    hIdx > 0 && "border-s border-border",
+                    hIdx > 0 && "border-s border-border/80",
                   )}
                 >
                   {renderHighlightedArabic(header, normalizedQuery)}
@@ -101,13 +106,13 @@ function ResearchTableBlock({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-border/75">
             {table.rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
                 className={cn(
-                  "align-top transition-colors hover:bg-foreground/[0.02]",
-                  rIdx % 2 === 1 && "bg-parchment-deep/30 dark:bg-night/45",
+                  "align-top transition-colors hover:bg-gold/[0.05]",
+                  rIdx % 2 === 1 && "bg-parchment-deep/35 dark:bg-night/45",
                 )}
               >
                 {row.map((cell, cIdx) => (
@@ -116,7 +121,7 @@ function ResearchTableBlock({
                     className={cn(
                       "px-4 py-3 leading-relaxed",
                       cIdx === 0 ? "font-bold text-heading" : "text-foreground/90",
-                      cIdx > 0 && "border-s border-border",
+                      cIdx > 0 && "border-s border-border/75",
                     )}
                   >
                     {renderHighlightedArabic(cell, normalizedQuery)}
@@ -160,24 +165,30 @@ const ChapterArticle = memo(function ChapterArticle({
     <article
       id={`chapter-${chapter.id}`}
       data-toc-section={`chapter-${chapter.id}`}
-      className="panel scroll-mt-28 p-5 sm:p-8"
+      className="scroll-mt-28 rounded-3xl border border-border bg-surface p-5 shadow-xs sm:p-8"
     >
       {/* Chapter Header */}
-      <header className="space-y-3 border-b border-border pb-5">
+      <header className="space-y-3 border-b border-border/80 pb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-muted">
-            <span className="font-semibold text-gold-dark dark:text-gold">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center rounded-xl bg-gradient-to-l from-lapis to-lapis-light px-3 py-1 font-display text-sm font-bold text-gold-light shadow-xs ring-1 ring-gold/45 dark:from-primary dark:to-lapis-light">
               {renderHighlightedArabic(chapter.label, normalizedQuery)}
             </span>
-            {" · صفحة "}
-            {toArabicDigits(chapter.startPage)}
-          </p>
+            <span className="rounded-full border border-border bg-parchment-deep/65 px-2.5 py-0.5 text-xs font-semibold text-muted dark:bg-night">
+              صفحة {toArabicDigits(chapter.startPage)}
+            </span>
+          </div>
 
           {chapter.relatedEpisodeIds && chapter.relatedEpisodeIds.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
               {chapter.relatedEpisodeIds.map((epId) => (
-                <Link key={epId} href={`/course/${epId}`} className="text-link">
-                  الحلقة {toArabicDigits(epId)}
+                <Link
+                  key={epId}
+                  href={`/course/${epId}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-gold/45 bg-gold/12 px-2.5 py-1 text-xs font-bold text-gold-dark transition-colors hover:bg-primary hover:text-gold-light dark:text-gold-light"
+                >
+                  <PlayCircle className="size-3.5" aria-hidden="true" />
+                  <span>الحلقة {toArabicDigits(epId)}</span>
                 </Link>
               ))}
             </div>
@@ -189,7 +200,7 @@ const ChapterArticle = memo(function ChapterArticle({
         </h2>
 
         {/* Chapter editorial summary */}
-        <p className="border-s-2 border-gold ps-4 text-sm leading-relaxed text-foreground/90">
+        <p className="rounded-2xl border border-gold/35 bg-parchment-deep/50 px-4 py-3 text-sm leading-relaxed text-foreground/90 dark:bg-night/65">
           {renderHighlightedArabic(chapter.summary, normalizedQuery)}
         </p>
 
@@ -197,8 +208,12 @@ const ChapterArticle = memo(function ChapterArticle({
         {chapter.keywords.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             {chapter.keywords.map((kw) => (
-              <span key={kw} className="tag">
-                #{renderHighlightedArabic(kw, normalizedQuery)}
+              <span
+                key={kw}
+                className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-muted"
+              >
+                <Hash className="size-3 text-gold" aria-hidden="true" />
+                <span>{renderHighlightedArabic(kw, normalizedQuery)}</span>
               </span>
             ))}
           </div>
@@ -236,18 +251,21 @@ const ChapterArticle = memo(function ChapterArticle({
           <button
             type="button"
             onClick={() => setShowAllSections(true)}
-            className="btn-secondary cursor-pointer px-3.5 py-1.5 text-xs"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gold/45 bg-gold/12 px-4 py-1.5 text-xs font-bold text-gold-dark transition-colors hover:bg-gold/20 dark:text-gold-light"
           >
-            عرض بقية فقرات الفصل ({toArabicDigits(hiddenCount)} فقرات أخرى)
+            <span>عرض بقية فقرات الفصل ({toArabicDigits(hiddenCount)} فقرات أخرى)</span>
           </button>
         )}
       </div>
 
       {/* Key Verses of this Chapter */}
       {chapter.keyVerses.length > 0 && (
-        <div className="mt-7 space-y-4 border-t border-border pt-6">
-          <p className="eyebrow">الشواهد الكتابية الرئيسية في هذا الفصل</p>
-          <div className="grid gap-4 md:grid-cols-2">
+        <div className="mt-7 space-y-3 border-t border-border/80 pt-6">
+          <p className="flex items-center gap-2 text-xs font-bold text-gold-dark sm:text-sm dark:text-gold">
+            <BookOpen className="size-4" aria-hidden="true" />
+            <span>الشواهد الكتابية الرئيسية في هذا الفصل</span>
+          </p>
+          <div className="grid gap-3 md:grid-cols-2">
             {chapter.keyVerses.map((ref, idx) => (
               <VerseCard
                 key={idx}
@@ -276,7 +294,6 @@ export function ResearchReader() {
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string>("introduction");
 
-  // Combine core searchResearch() with table & verse matches so nothing is missed.
   const searchHits: ResearchSearchHit[] = useMemo(() => {
     if (!normalizedQuery) {
       return RESEARCH_CHAPTERS.map((chapter) => ({
@@ -310,7 +327,6 @@ export function ResearchReader() {
     return RESEARCH_CHAPTERS.filter((ch) => hitMap.has(ch.id)).map((ch) => hitMap.get(ch.id)!);
   }, [deferredQuery, normalizedQuery]);
 
-  // Check whether Introduction matches an active query
   const introMatches = useMemo(() => {
     if (!normalizedQuery) return true;
     const combined = [
@@ -322,7 +338,6 @@ export function ResearchReader() {
     return normalizeArabic(combined).includes(normalizedQuery);
   }, [normalizedQuery]);
 
-  // Lightweight IntersectionObserver to highlight active TOC item while scrolling
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-toc-section]"));
     if (nodes.length === 0) return;
@@ -348,7 +363,7 @@ export function ResearchReader() {
 
   const activeTocLabel = useMemo(() => {
     if (activeTocId === "introduction") return "مقدمة البحث";
-    if (activeTocId === "references") return "المراجع الموثقة";
+    if (activeTocId === "references") return "المراجع الموثّقة";
     const match = activeTocId.match(/^chapter-(\d+)$/);
     if (match) {
       const ch = RESEARCH_CHAPTERS.find((c) => c.id === Number(match[1]));
@@ -369,12 +384,15 @@ export function ResearchReader() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 pb-20 sm:px-6 lg:px-8">
       {/* ─────────────── Top Toolbar: Instant Arabic Search + PDF Download ─────────────── */}
-      <section aria-label="أدوات البحث والتحميل" className="panel p-5 sm:p-6">
+      <section
+        aria-label="أدوات البحث والتحميل"
+        className="rounded-3xl border border-gold/45 bg-surface p-5 shadow-xs sm:p-6"
+      >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           {/* Search Input */}
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 right-3.5 size-4.5 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-gold"
               aria-hidden="true"
             />
             <input
@@ -383,16 +401,16 @@ export function ResearchReader() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ابحث فوراً في ٢٤ فصلاً والآيات وأقوال الآباء (دون الحاجة للتشكيل)..."
               aria-label="البحث الفوري في نصوص البحث"
-              className="w-full rounded-md border border-border bg-background py-3 pe-11 ps-11 text-sm text-foreground placeholder:text-muted/80 transition-colors focus:border-gold focus:bg-surface focus:outline-none sm:text-base"
+              className="w-full rounded-2xl border border-border bg-parchment-deep/45 py-3.5 pe-12 ps-12 text-sm text-foreground placeholder:text-muted/80 transition-colors focus:border-gold focus:bg-surface focus:outline-none sm:text-base dark:bg-night/75"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="مسح البحث"
-                className="absolute top-1/2 left-3 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:text-heading"
+                className="absolute top-1/2 left-3.5 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-gold/15 text-heading transition-colors hover:bg-gold/30"
               >
-                <X className="size-4" />
+                <X className="size-4" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -403,11 +421,11 @@ export function ResearchReader() {
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary shrink-0 py-3"
+              className="btn-primary shrink-0 rounded-2xl py-3.5"
             >
-              <Download className="size-4 text-gold-dark dark:text-gold" />
+              <Download className="size-4.5 text-gold-light" aria-hidden="true" />
               <span>تحميل البحث الكامل PDF</span>
-              <ExternalLink className="size-3.5 text-muted" />
+              <ExternalLink className="size-3.5 text-gold-light/80" aria-hidden="true" />
             </a>
           ) : (
             <button
@@ -415,10 +433,13 @@ export function ResearchReader() {
               disabled
               aria-disabled="true"
               title="سيتم إتاحة رابط تحميل PDF قريباً بنعمة الله"
-              className="btn-secondary shrink-0 cursor-not-allowed py-3 opacity-60"
+              className="inline-flex shrink-0 cursor-not-allowed items-center justify-center gap-2.5 rounded-2xl border border-gold/40 bg-parchment-deep/75 px-5 py-3.5 text-sm font-bold text-heading/70 dark:bg-night/80"
             >
-              <Download className="size-4" />
-              <span>تحميل البحث الكامل PDF (قريباً)</span>
+              <Download className="size-4.5 text-gold" aria-hidden="true" />
+              <span>تحميل البحث الكامل PDF</span>
+              <span className="rounded-full bg-gold/20 px-2 py-0.5 text-[11px] text-gold-dark dark:text-gold-light">
+                قريباً
+              </span>
             </button>
           )}
         </div>
@@ -441,7 +462,7 @@ export function ResearchReader() {
                   key={term}
                   type="button"
                   onClick={() => setQuery(term)}
-                  className="tag cursor-pointer transition-colors hover:border-foreground/30 hover:text-heading"
+                  className="cursor-pointer rounded-full border border-border bg-parchment-deep/55 px-3 py-1 font-semibold text-foreground/85 transition-colors hover:border-gold hover:bg-gold/15 hover:text-heading dark:bg-night/70"
                 >
                   {term}
                 </button>
@@ -452,8 +473,8 @@ export function ResearchReader() {
       </section>
 
       {/* ─────────────── Mobile Collapsible TOC Drawer ─────────────── */}
-      <div className="sticky top-[4.25rem] z-30 lg:hidden">
-        <div className="panel overflow-hidden">
+      <div className="sticky top-[4.4rem] z-30 lg:hidden">
+        <div className="overflow-hidden rounded-2xl border border-gold/45 bg-surface/95 shadow-md backdrop-blur-md">
           <button
             type="button"
             onClick={() => setMobileTocOpen((prev) => !prev)}
@@ -461,16 +482,17 @@ export function ResearchReader() {
             className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start"
           >
             <span className="flex min-w-0 items-center gap-2.5">
-              <List className="size-4 shrink-0 text-gold-dark dark:text-gold" />
+              <List className="size-4.5 shrink-0 text-gold" aria-hidden="true" />
               <span className="truncate text-sm font-bold text-heading">{activeTocLabel}</span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-muted">
               <span>الفهرس</span>
               <ChevronDown
                 className={cn(
-                  "size-4 text-gold-dark transition-transform duration-200 dark:text-gold",
+                  "size-4 text-gold transition-transform duration-200",
                   mobileTocOpen && "rotate-180",
                 )}
+                aria-hidden="true"
               />
             </span>
           </button>
@@ -492,10 +514,10 @@ export function ResearchReader() {
                         type="button"
                         onClick={() => jumpTo("introduction")}
                         className={cn(
-                          "flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-start font-semibold transition-colors",
+                          "flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-start font-semibold transition-colors",
                           activeTocId === "introduction"
                             ? "bg-primary text-primary-foreground"
-                            : "text-foreground/85 hover:bg-foreground/[0.04]",
+                            : "text-foreground/85 hover:bg-gold/10",
                         )}
                       >
                         <span>مقدمة البحث</span>
@@ -512,10 +534,10 @@ export function ResearchReader() {
                           type="button"
                           onClick={() => jumpTo(id)}
                           className={cn(
-                            "flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-start transition-colors",
+                            "flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-start transition-colors",
                             active
                               ? "bg-primary font-bold text-primary-foreground"
-                              : "text-foreground/85 hover:bg-foreground/[0.04]",
+                              : "text-foreground/85 hover:bg-gold/10",
                           )}
                         >
                           <span className="truncate">
@@ -537,13 +559,13 @@ export function ResearchReader() {
                       type="button"
                       onClick={() => jumpTo("references")}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-start font-semibold transition-colors",
+                        "flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-start font-semibold transition-colors",
                         activeTocId === "references"
                           ? "bg-primary text-primary-foreground"
-                          : "text-foreground/85 hover:bg-foreground/[0.04]",
+                          : "text-foreground/85 hover:bg-gold/10",
                       )}
                     >
-                      <span>المراجع الموثقة ({toArabicDigits(RESEARCH_REFERENCES.length)})</span>
+                      <span>المراجع الموثّقة ({toArabicDigits(RESEARCH_REFERENCES.length)})</span>
                     </button>
                   </li>
                 </ul>
@@ -559,31 +581,32 @@ export function ResearchReader() {
         <aside className="hidden lg:sticky lg:top-20 lg:block">
           <nav
             aria-label="فهرس فصول البحث"
-            className="panel flex max-h-[calc(100vh-6rem)] flex-col overflow-hidden"
+            className="flex max-h-[calc(100vh-6rem)] flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-xs"
           >
-            <div className="flex items-center justify-between border-b border-border bg-parchment-deep/60 px-4 py-3.5 dark:bg-night">
+            <div className="flex items-center justify-between border-b border-border/80 bg-parchment-deep/65 px-4 py-3.5 dark:bg-night">
               <span className="flex items-center gap-2 text-sm font-bold text-heading">
-                <List className="size-4 text-gold-dark dark:text-gold" />
+                <List className="size-4 text-gold" aria-hidden="true" />
                 <span>فهرس البحث</span>
               </span>
-              <span className="text-xs text-muted">
+              <span className="rounded-full bg-gold/18 px-2.5 py-0.5 text-[11px] font-bold text-gold-dark dark:text-gold-light">
                 {toArabicDigits(searchHits.length)} فصل
               </span>
             </div>
 
-            <ul className="flex-1 space-y-1 overflow-y-auto p-2 text-xs">
+            <ul className="flex-1 space-y-1 overflow-y-auto p-2.5 text-xs">
               {introMatches && (
                 <li>
                   <button
                     type="button"
                     onClick={() => jumpTo("introduction")}
                     className={cn(
-                      "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-start font-bold transition-colors",
+                      "flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 text-start font-bold transition-colors",
                       activeTocId === "introduction"
-                        ? "bg-primary text-primary-foreground"
-                        : "text-foreground/85 hover:bg-foreground/[0.04] hover:text-heading",
+                        ? "bg-primary text-primary-foreground shadow-xs"
+                        : "text-foreground/85 hover:bg-gold/10 hover:text-heading",
                     )}
                   >
+                    <Sparkles className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
                     <span>مقدمة البحث والأسس الثلاثة</span>
                   </button>
                 </li>
@@ -598,20 +621,22 @@ export function ResearchReader() {
                       type="button"
                       onClick={() => jumpTo(id)}
                       className={cn(
-                        "flex w-full cursor-pointer items-start justify-between gap-2 rounded-md px-3 py-2 text-start transition-colors",
+                        "flex w-full cursor-pointer items-start justify-between gap-2 rounded-xl px-3 py-2 text-start transition-colors",
                         active
-                          ? "bg-primary text-primary-foreground"
-                          : "text-foreground/85 hover:bg-foreground/[0.04] hover:text-heading",
+                          ? "bg-primary text-primary-foreground shadow-xs"
+                          : "text-foreground/85 hover:bg-gold/10 hover:text-heading",
                       )}
                     >
-                      <span className="flex min-w-0 items-baseline gap-1.5">
+                      <span className="flex min-w-0 items-start gap-2">
                         <span
                           className={cn(
-                            "shrink-0 font-display text-xs font-bold",
-                            active ? "text-gold-light" : "text-gold-dark dark:text-gold",
+                            "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md font-display text-[11px] font-bold",
+                            active
+                              ? "bg-white/15 text-gold-light"
+                              : "bg-parchment-deep text-gold-dark dark:bg-night dark:text-gold",
                           )}
                         >
-                          {toArabicDigits(chapter.id)}.
+                          {toArabicDigits(chapter.id)}
                         </span>
                         <span className="line-clamp-2 leading-snug font-semibold">
                           {chapter.title}
@@ -632,26 +657,19 @@ export function ResearchReader() {
                 );
               })}
 
-              <li className="border-t border-border pt-1.5">
+              <li className="border-t border-border/75 pt-1.5">
                 <button
                   type="button"
                   onClick={() => jumpTo("references")}
                   className={cn(
-                    "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-start font-bold transition-colors",
+                    "flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 text-start font-bold transition-colors",
                     activeTocId === "references"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-foreground/85 hover:bg-foreground/[0.04] hover:text-heading",
+                      ? "bg-primary text-primary-foreground shadow-xs"
+                      : "text-foreground/85 hover:bg-gold/10 hover:text-heading",
                   )}
                 >
-                  <BookMarked
-                    className={cn(
-                      "size-3.5 shrink-0",
-                      activeTocId === "references"
-                        ? "text-gold-light"
-                        : "text-gold-dark dark:text-gold",
-                    )}
-                  />
-                  <span>المراجع الموثقة ({toArabicDigits(RESEARCH_REFERENCES.length)})</span>
+                  <BookMarked className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
+                  <span>المراجع الموثّقة ({toArabicDigits(RESEARCH_REFERENCES.length)})</span>
                 </button>
               </li>
             </ul>
@@ -662,8 +680,8 @@ export function ResearchReader() {
         <div className="min-w-0 space-y-8">
           {/* Empty Search State */}
           {isSearching && searchHits.length === 0 && !introMatches && (
-            <div className="panel p-10 text-center">
-              <FileText className="mx-auto size-8 text-muted" />
+            <div className="rounded-3xl border border-gold/45 bg-surface p-10 text-center shadow-xs">
+              <FileText className="mx-auto size-10 text-gold/75" aria-hidden="true" />
               <h2 className="mt-4 font-display text-2xl font-bold text-heading">
                 لم يُعثر على نتائج مطابقة
               </h2>
@@ -676,7 +694,7 @@ export function ResearchReader() {
                 onClick={() => setQuery("")}
                 className="btn-primary mt-5 cursor-pointer"
               >
-                <X className="size-4" />
+                <X className="size-4" aria-hidden="true" />
                 <span>إظهار كامل البحث</span>
               </button>
             </div>
@@ -687,13 +705,18 @@ export function ResearchReader() {
             <article
               id="introduction"
               data-toc-section="introduction"
-              className="panel scroll-mt-28 p-6 sm:p-9"
+              className="relative scroll-mt-28 overflow-hidden rounded-3xl border border-gold/45 bg-surface p-6 shadow-xs sm:p-9"
             >
-              <p className="font-display text-base font-bold text-gold-dark sm:text-lg dark:text-gold">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-lapis via-gold to-crimson"
+              />
+              <p className="text-center font-display text-lg font-bold text-gold-dark sm:text-xl dark:text-gold-light">
                 {RESEARCH_INTRODUCTION.invocation}
               </p>
+              <OrnamentDivider className="mx-auto my-4 max-w-xs" />
 
-              <header className="mt-3 space-y-2 border-b border-border pb-5">
+              <header className="space-y-2 text-center">
                 <h2 className="font-display text-3xl font-bold text-heading sm:text-4xl">
                   {renderHighlightedArabic(RESEARCH_INTRODUCTION.title, normalizedQuery)}
                 </h2>
@@ -708,9 +731,12 @@ export function ResearchReader() {
                 ))}
               </div>
 
-              <div className="mt-8 grid gap-6 md:grid-cols-3">
+              <div className="mt-7 grid gap-4 md:grid-cols-3">
                 {RESEARCH_INTRODUCTION.orthodoxPillars.map((pillar) => (
-                  <div key={pillar.title} className="border-t-2 border-gold pt-4">
+                  <div
+                    key={pillar.title}
+                    className="rounded-2xl border border-gold/40 bg-parchment-deep/50 p-4 dark:bg-night/70"
+                  >
                     <h3 className="font-display text-lg font-bold text-heading">
                       {renderHighlightedArabic(pillar.title, normalizedQuery)}
                     </h3>
@@ -738,18 +764,27 @@ export function ResearchReader() {
           <section
             id="references"
             data-toc-section="references"
-            className="panel scroll-mt-28 p-6 sm:p-9"
+            className="relative scroll-mt-28 overflow-hidden rounded-3xl border border-gold/50 bg-surface p-6 shadow-xs sm:p-9"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-5">
-              <div>
-                <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
-                  المراجع والمصادر الموثّقة
-                </h2>
-                <p className="mt-1 text-xs text-muted sm:text-sm">
-                  المصادر الكتابية والآبائية والكنسية التي استند إليها البحث
-                </p>
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-lapis via-gold to-crimson"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5">
+              <div className="flex items-center gap-3">
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-lapis to-lapis-dark text-gold-light shadow-xs ring-1 ring-gold/45">
+                  <BookMarked className="size-5.5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 className="font-display text-2xl font-bold text-heading sm:text-3xl">
+                    المراجع والمصادر الموثّقة
+                  </h2>
+                  <p className="text-xs text-muted sm:text-sm">
+                    المصادر الكتابية والآبائية والكنسية التي استند إليها البحث
+                  </p>
+                </div>
               </div>
-              <span className="text-xs font-semibold text-muted">
+              <span className="rounded-full border border-gold/45 bg-gold/12 px-3.5 py-1 text-xs font-bold text-gold-dark dark:text-gold-light">
                 {toArabicDigits(RESEARCH_REFERENCES.length)} مراجع موثّقة
               </span>
             </div>
@@ -758,9 +793,9 @@ export function ResearchReader() {
               {RESEARCH_REFERENCES.map((ref) => (
                 <li
                   key={ref.id}
-                  className="flex items-baseline gap-3.5 rounded-md border border-border bg-parchment-deep/35 p-4 dark:bg-night/60"
+                  className="flex items-start gap-3.5 rounded-2xl border border-border bg-parchment-deep/45 p-4 dark:bg-night/65"
                 >
-                  <span className="shrink-0 font-display text-2xl font-bold text-gold-dark dark:text-gold">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-lapis to-lapis-dark font-display text-sm font-bold text-gold-light ring-1 ring-gold/40">
                     {toArabicDigits(ref.id)}
                   </span>
                   <div className="min-w-0 space-y-1">
@@ -773,7 +808,7 @@ export function ResearchReader() {
                       </p>
                     )}
                     {ref.note && (
-                      <p className="text-xs text-gold-dark dark:text-gold">{ref.note}</p>
+                      <p className="text-xs text-gold-dark dark:text-gold-light">{ref.note}</p>
                     )}
                   </div>
                 </li>

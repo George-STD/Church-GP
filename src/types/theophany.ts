@@ -5,11 +5,11 @@
 
 /* ───────────────────────── Shared primitives ───────────────────────── */
 
-/** Episode IDs of the visual course (1..27). */
+/** Episode IDs of the visual course (1..25). */
 export type EpisodeId =
   | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
   | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18
-  | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27;
+  | 19 | 20 | 21 | 22 | 23 | 24 | 25;
 
 /** Chapter IDs of the written research (1..24). */
 export type ChapterId =
@@ -17,7 +17,7 @@ export type ChapterId =
   | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
   | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24;
 
-export const EPISODE_COUNT = 27 as const;
+export const EPISODE_COUNT = 25 as const;
 export const CHAPTER_COUNT = 24 as const;
 
 /** The two servants who prepared the project. */
@@ -68,6 +68,15 @@ export interface Unit {
   description: string;
   order: number;
   episodeIds: EpisodeId[];
+}
+
+export type ReferenceCategory = "biblical" | "patristic" | "liturgical" | "church-book";
+
+export interface EpisodeReference {
+  title: string;
+  author?: string;
+  details?: string;
+  category: ReferenceCategory;
 }
 
 export interface Episode {

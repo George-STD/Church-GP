@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { EPISODE_COUNT, type EpisodeId } from "@/types/theophany";
 
-const STORAGE_KEY = "theophanies-watched-episodes-v1";
+const STORAGE_KEY = "theophanies-watched-episodes-v2";
 const EMPTY_IDS: EpisodeId[] = [];
 
 const listeners = new Set<() => void>();

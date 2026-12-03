@@ -6,7 +6,7 @@ import {
 } from "@/lib/video";
 
 export interface VideoEntry {
-  /** Matches the course episode ID (1..27). */
+  /** Matches the course episode ID (1..25). */
   id: EpisodeId;
   /** Episode title displayed in player captions and accessibility labels. */
   title: string;
@@ -103,14 +103,6 @@ export const VIDEOS: readonly VideoEntry[] = [
   },
   {
     id: 9,
-    title: "ظهور يهوه لإسحق مرتين",
-    section: "الوحدة الثانية: عصر الآباء البطاركة",
-    aspectRatio: "9:16",
-    sourceType: "gdrive",
-    sourceId: "",
-  },
-  {
-    id: 10,
     title: "ظهور يهوه ليعقوب أول مرة (سلم بيت إيل)",
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
@@ -118,7 +110,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 11,
+    id: 10,
     title: "ظهور الله ليعقوب ثاني مرة (في حاران)",
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
@@ -126,7 +118,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 12,
+    id: 11,
     title: "ظهور الله ليعقوب للمرة الثالثة (مصارعة فنيئيل)",
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
@@ -134,7 +126,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 13,
+    id: 12,
     title: "حديث يهوه عن ظهوراته لإبراهيم وإسحق ويعقوب",
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
@@ -144,7 +136,7 @@ export const VIDEOS: readonly VideoEntry[] = [
 
   /* ──────────────── الوحدة الثالثة: موسى والخروج وسيناء ──────────────── */
   {
-    id: 14,
+    id: 13,
     title: "ظهور الله لموسى مرات أخرى كثيرة ومعاينته لمجده",
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
@@ -152,7 +144,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 15,
+    id: 14,
     title: "ظهورات الله لشعب إسرائيل في هيئة عمود السحاب وعمود النار",
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
@@ -160,7 +152,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 16,
+    id: 15,
     title: "حلول الله في مسكن خيمة الاجتماع",
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
@@ -168,7 +160,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 17,
+    id: 16,
     title: "ظهور الله بمجده لموسى وللشعب على جبل سيناء كنار آكلة",
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
@@ -178,15 +170,7 @@ export const VIDEOS: readonly VideoEntry[] = [
 
   /* ──────────────── الوحدة الرابعة: القضاة والملوك والأنبياء ──────────────── */
   {
-    id: 18,
-    title: "ظهور الله لبلعام",
-    section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
-    aspectRatio: "9:16",
-    sourceType: "gdrive",
-    sourceId: "",
-  },
-  {
-    id: 19,
+    id: 17,
     title: "ظهور الله لإيليا على جبل حوريب",
     section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
     aspectRatio: "9:16",
@@ -194,7 +178,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 20,
+    id: 18,
     title: "ظهور يهوه لجدعون في هيئة «ملاك الرب»",
     section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
     aspectRatio: "9:16",
@@ -202,7 +186,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 21,
+    id: 19,
     title: "ظهور يهوه لسليمان الملك في الحلم مرتين",
     section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
     aspectRatio: "9:16",
@@ -212,7 +196,7 @@ export const VIDEOS: readonly VideoEntry[] = [
 
   /* ──────────────── الوحدة الخامسة: الرؤى النبوية الكبرى ──────────────── */
   {
-    id: 22,
+    id: 20,
     title: "إشعياء النبي يرى «رب الجنود (يهوه صباؤوت)»",
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
@@ -220,7 +204,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 23,
+    id: 21,
     title: "لمن كانت تُرفع تسبحة السرافيم ثلاثية التقديس؟",
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
@@ -228,7 +212,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 24,
+    id: 22,
     title: "حزقيال النبي يرى مجد يهوه مرات كثيرة",
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
@@ -236,7 +220,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 25,
+    id: 23,
     title: "دانيال النبي يرى «القديم الأيام» جالساً على العرش",
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
@@ -246,7 +230,7 @@ export const VIDEOS: readonly VideoEntry[] = [
 
   /* ──────────────── الوحدة السادسة: الروح القدس والخاتمة ──────────────── */
   {
-    id: 26,
+    id: 24,
     title: "أين الروح القدس في العهد القديم؟ (الخلق والنبوة)",
     section: "الوحدة السادسة: الروح القدس في العهد القديم والخاتمة",
     aspectRatio: "9:16",
@@ -254,7 +238,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     sourceId: "",
   },
   {
-    id: 27,
+    id: 25,
     title: "عمل الروح القدس في قادة الشعب وخاتمة الظهورات الإلهية",
     section: "الوحدة السادسة: الروح القدس في العهد القديم والخاتمة",
     aspectRatio: "9:16",
