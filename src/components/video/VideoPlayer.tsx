@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Film, Sparkles } from "lucide-react";
 import { CopticCross } from "@/components/ui/CopticCross";
@@ -47,6 +47,15 @@ const SOURCE_LABELS: Record<VideoSourceType, string> = {
   youtube: "YouTube",
 };
 
+/**
+ * Virtual viewport width (px) given to Google Drive's /preview iframe when the
+ * rendered container is narrower (especially on mobile portrait screens).
+ * Prevents Google Drive's embedded player from collapsing into oversized,
+ * two-row controls stacked over the center of vertical 9:16 videos and
+ * clipping the fullscreen button off the right edge.
+ */
+const GDRIVE_VIRTUAL_WIDTH = 680;
+
 export function VideoPlayer({
   sourceType = "gdrive",
   sourceId,
@@ -58,37 +67,101 @@ export function VideoPlayer({
 }: VideoPlayerProps) {
   const embedUrl = getVideoEmbedUrl(sourceType, sourceId);
   const externalUrl = getVideoExternalUrl(sourceType, sourceId);
+
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [frameSize, setFrameSize] = useState<{ width: number; height: number }>({
+    width: 0,
+    height: 0,
+  });
+
   // Tracks which URL finished loading, so the skeleton resets whenever the video changes.
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const isLoaded = Boolean(embedUrl) && loadedUrl === embedUrl;
 
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el || sourceType !== "gdrive") return;
+
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      const nextW = Math.round(rect.width * 2) / 2;
+      const nextH = Math.round(rect.height * 2) / 2;
+      setFrameSize((prev) =>
+        prev.width === nextW && prev.height === nextH
+          ? prev
+          : { width: nextW, height: nextH },
+      );
+    };
+
+    updateSize();
+
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", updateSize);
+      return () => window.removeEventListener("resize", updateSize);
+    }
+
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [sourceType]);
+
+  const shouldScaleDrive =
+    sourceType === "gdrive" &&
+    frameSize.width > 0 &&
+    frameSize.height > 0 &&
+    frameSize.width < GDRIVE_VIRTUAL_WIDTH;
+
+  const wrapperStyle: CSSProperties | undefined = shouldScaleDrive
+    ? {
+        width: `${GDRIVE_VIRTUAL_WIDTH}px`,
+        height: `${frameSize.height / (frameSize.width / GDRIVE_VIRTUAL_WIDTH)}px`,
+        transform: `scale(${frameSize.width / GDRIVE_VIRTUAL_WIDTH})`,
+        transformOrigin: "0 0",
+      }
+    : undefined;
+
   return (
     <figure
       className={cn(
-        "w-full overflow-hidden rounded-3xl border border-gold/40 bg-lapis-dark shadow-[0_24px_60px_-20px_rgb(15_35_66/0.55)]",
+        "w-full overflow-hidden rounded-2xl border border-gold/40 bg-lapis-dark shadow-[0_24px_60px_-20px_rgb(15_35_66/0.55)] sm:rounded-3xl",
         "ring-1 ring-gold/25 dark:shadow-black/60",
         FRAME_MAX_WIDTH[aspectRatio],
         className,
       )}
     >
-      <div className={cn("relative w-full bg-night", ASPECT_CLASSES[aspectRatio])}>
+      <div
+        ref={frameRef}
+        dir="ltr"
+        className={cn(
+          "relative w-full overflow-hidden bg-night [contain:layout_paint]",
+          ASPECT_CLASSES[aspectRatio],
+        )}
+      >
         {embedUrl ? (
           <>
             {!isLoaded && <LoadingSkeleton />}
-            <iframe
-              key={embedUrl}
-              src={embedUrl}
-              title={title}
-              loading="eager"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-              onLoad={() => setLoadedUrl(embedUrl)}
-              className={cn(
-                "absolute inset-0 size-full border-0 transition-opacity duration-500",
-                isLoaded ? "opacity-100" : "opacity-0",
-              )}
-            />
+            {/* Keep wrapper element constant so ResizeObserver updates never remount the iframe.
+                Placing the scale transform on the wrapper also allows the iframe itself to enter
+                native unscaled fullscreen cleanly via the browser Top Layer. */}
+            <div
+              style={wrapperStyle}
+              className={shouldScaleDrive ? "absolute top-0 left-0" : "absolute inset-0"}
+            >
+              <iframe
+                key={embedUrl}
+                src={embedUrl}
+                title={title}
+                loading="eager"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                onLoad={() => setLoadedUrl(embedUrl)}
+                className={cn(
+                  "size-full border-0 transition-opacity duration-500",
+                  isLoaded ? "opacity-100" : "opacity-0",
+                )}
+              />
+            </div>
           </>
         ) : (
           <PendingPlaceholder section={section} aspectRatio={aspectRatio} />
@@ -127,7 +200,7 @@ export function VideoPlayer({
           </div>
           {embedUrl && sourceType === "gdrive" && (
             <p className="mt-2 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-parchment/65">
-              للمشاهدة بأعلى دقة (HD / 1080p): اضغط على أيقونة الإعدادات ⚙ داخل المشغّل واختر أعلى جودة متاحة أو استخدم وضع ملء الشاشة.
+              لأعلى دقة (1080p) اضغط ⚙ داخل المشغّل · لإخفاء أزرار التحكم أثناء المشاهدة على الموبايل اضغط لمسة واحدة أعلى الفيديو أو افتح ملء الشاشة.
             </p>
           )}
         </figcaption>
@@ -157,6 +230,7 @@ function PendingPlaceholder({
   return (
     <div
       role="status"
+      dir="rtl"
       className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden bg-[radial-gradient(ellipse_at_center,_#1f3a68_0%,_#112240_55%,_#0b111d_100%)] p-6 text-center"
     >
       {/* Decorative illuminated antique-gold inner frame */}
