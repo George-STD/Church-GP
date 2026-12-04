@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Film } from "lucide-react";
+import { ExternalLink, Film, Sparkles } from "lucide-react";
 import { CopticCross } from "@/components/ui/CopticCross";
 import {
   getVideoEmbedUrl,
+  getVideoExternalUrl,
   type VideoAspectRatio,
   type VideoSourceType,
 } from "@/lib/video";
@@ -35,7 +36,7 @@ const ASPECT_CLASSES: Record<VideoAspectRatio, string> = {
 };
 
 const FRAME_MAX_WIDTH: Record<VideoAspectRatio, string> = {
-  "9:16": "mx-auto max-w-[400px]",
+  "9:16": "mx-auto max-w-[460px]",
   "16:9": "w-full",
   "4:3": "mx-auto max-w-3xl",
   "1:1": "mx-auto max-w-[540px]",
@@ -56,6 +57,7 @@ export function VideoPlayer({
   className,
 }: VideoPlayerProps) {
   const embedUrl = getVideoEmbedUrl(sourceType, sourceId);
+  const externalUrl = getVideoExternalUrl(sourceType, sourceId);
   // Tracks which URL finished loading, so the skeleton resets whenever the video changes.
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const isLoaded = Boolean(embedUrl) && loadedUrl === embedUrl;
@@ -77,7 +79,7 @@ export function VideoPlayer({
               key={embedUrl}
               src={embedUrl}
               title={title}
-              loading="lazy"
+              loading="eager"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen; picture-in-picture; web-share"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
@@ -94,18 +96,39 @@ export function VideoPlayer({
       </div>
 
       {showCaption && (
-        <figcaption className="flex items-center justify-between gap-3 border-t border-gold/25 bg-lapis-dark px-4 py-3 text-sm text-parchment/85 dark:bg-night-elevated">
-          <div className="flex min-w-0 items-center gap-2">
-            <Film className="size-4 shrink-0 text-gold-light" aria-hidden="true" />
-            <span className="truncate font-medium">{title}</span>
+        <figcaption className="border-t border-gold/25 bg-lapis-dark px-4 py-3 text-sm text-parchment/85 dark:bg-night-elevated">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex min-w-0 items-center gap-2">
+              <Film className="size-4 shrink-0 text-gold-light" aria-hidden="true" />
+              <span className="truncate font-medium">{title}</span>
+            </div>
+            {embedUrl && (
+              <div className="flex shrink-0 items-center gap-2">
+                <span
+                  dir="ltr"
+                  className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-gold/12 px-2.5 py-0.5 text-[11px] font-semibold text-gold-light"
+                >
+                  <Sparkles className="size-3" aria-hidden="true" />
+                  <span>HD • {SOURCE_LABELS[sourceType]}</span>
+                </span>
+                {externalUrl && (
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-white/8 px-2.5 py-0.5 text-[11px] font-bold text-parchment transition hover:border-gold hover:bg-gold/20 hover:text-gold-light"
+                  >
+                    <span>الجودة الأصلية</span>
+                    <ExternalLink className="size-3" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
-          {embedUrl && (
-            <span
-              dir="ltr"
-              className="shrink-0 rounded-full border border-gold/35 bg-gold/12 px-2.5 py-0.5 text-[11px] font-semibold text-gold-light"
-            >
-              {SOURCE_LABELS[sourceType]}
-            </span>
+          {embedUrl && sourceType === "gdrive" && (
+            <p className="mt-2 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-parchment/65">
+              للمشاهدة بأعلى دقة (HD / 1080p): اضغط على أيقونة الإعدادات ⚙ داخل المشغّل واختر أعلى جودة متاحة أو استخدم وضع ملء الشاشة.
+            </p>
           )}
         </figcaption>
       )}

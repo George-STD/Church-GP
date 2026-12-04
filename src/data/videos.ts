@@ -225,7 +225,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1zaUX7IuqH6vJxjeUdJ2ar9EdVS4wjOa2",
   },
 
   /* ──────────────── الوحدة السادسة: الروح القدس والخاتمة ──────────────── */

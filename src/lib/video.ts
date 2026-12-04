@@ -75,6 +75,10 @@ export function getDrivePreviewUrl(id: string): string {
   return `https://drive.google.com/file/d/${id}/preview`;
 }
 
+export function getDriveViewUrl(id: string): string {
+  return `https://drive.google.com/file/d/${id}/view`;
+}
+
 export function getYouTubeEmbedUrl(id: string): string {
   return `https://www.youtube.com/embed/${id}`;
 }
@@ -86,4 +90,13 @@ export function getVideoEmbedUrl(
   const id = normalizeVideoSourceId(sourceType, rawId);
   if (!id) return "";
   return sourceType === "youtube" ? getYouTubeEmbedUrl(id) : getDrivePreviewUrl(id);
+}
+
+export function getVideoExternalUrl(
+  sourceType: VideoSourceType,
+  rawId?: string | null,
+): string {
+  const id = normalizeVideoSourceId(sourceType, rawId);
+  if (!id) return "";
+  return sourceType === "youtube" ? `https://youtu.be/${id}` : getDriveViewUrl(id);
 }
