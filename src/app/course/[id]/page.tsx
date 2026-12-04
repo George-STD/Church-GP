@@ -181,8 +181,8 @@ export default async function EpisodeDetailPage({ params }: EpisodePageProps) {
         <EpisodeWatchToggle episodeId={episode.id} className="pt-1" />
       </Reveal>
 
-      {/* ─────────────── Video Player ─────────────── */}
-      <Reveal delay={0.08} className="mt-8">
+      {/* ─────────────── Video Player (no transform ancestor so Cinema Fullscreen works on iOS Safari) ─────────────── */}
+      <div className="mt-8">
         <VideoPlayer
           sourceType={video.sourceType}
           sourceId={video.sourceId}
@@ -191,7 +191,7 @@ export default async function EpisodeDetailPage({ params }: EpisodePageProps) {
           title={`الحلقة ${toArabicDigits(episode.id)} — ${episode.title}`}
           showCaption
         />
-      </Reveal>
+      </div>
 
       {/* ─────────────── Main Content + Companion Sidebar ─────────────── */}
       <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">

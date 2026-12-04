@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Film, Sparkles } from "lucide-react";
+import { ExternalLink, Film, Maximize2, Minimize2, Sparkles } from "lucide-react";
 import { CopticCross } from "@/components/ui/CopticCross";
 import {
   getVideoEmbedUrl,
@@ -42,6 +42,25 @@ const FRAME_MAX_WIDTH: Record<VideoAspectRatio, string> = {
   "1:1": "mx-auto max-w-[540px]",
 };
 
+const FULLSCREEN_FRAME_STYLES: Record<VideoAspectRatio, CSSProperties> = {
+  "9:16": {
+    width: "min(100vw, calc(100dvh * 9 / 16))",
+    height: "min(100dvh, calc(100vw * 16 / 9))",
+  },
+  "16:9": {
+    width: "min(100vw, calc(100dvh * 16 / 9))",
+    height: "min(100dvh, calc(100vw * 9 / 16))",
+  },
+  "4:3": {
+    width: "min(100vw, calc(100dvh * 4 / 3))",
+    height: "min(100dvh, calc(100vw * 3 / 4))",
+  },
+  "1:1": {
+    width: "min(100vw, 100dvh)",
+    height: "min(100vw, 100dvh)",
+  },
+};
+
 const SOURCE_LABELS: Record<VideoSourceType, string> = {
   gdrive: "Google Drive",
   youtube: "YouTube",
@@ -49,10 +68,10 @@ const SOURCE_LABELS: Record<VideoSourceType, string> = {
 
 /**
  * Virtual viewport width (px) given to Google Drive's /preview iframe when the
- * rendered container is narrower (especially on mobile portrait screens).
+ * rendered container is narrower (especially on mobile portrait screens — both
+ * inline AND inside our scaled cinema fullscreen mode).
  * Prevents Google Drive's embedded player from collapsing into oversized,
- * two-row controls stacked over the center of vertical 9:16 videos and
- * clipping the fullscreen button off the right edge.
+ * two-row controls stacked over the center of vertical 9:16 videos.
  */
 const GDRIVE_VIRTUAL_WIDTH = 680;
 
@@ -68,19 +87,94 @@ export function VideoPlayer({
   const embedUrl = getVideoEmbedUrl(sourceType, sourceId);
   const externalUrl = getVideoExternalUrl(sourceType, sourceId);
 
+  const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
+  const nativeFsActiveRef = useRef(false);
+
   const [frameSize, setFrameSize] = useState<{ width: number; height: number }>({
     width: 0,
     height: 0,
   });
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Tracks which URL finished loading, so the skeleton resets whenever the video changes.
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const isLoaded = Boolean(embedUrl) && loadedUrl === embedUrl;
 
+  const isDrive = sourceType === "gdrive";
+
+  const enterFullscreen = useCallback(async () => {
+    setIsFullscreen(true);
+    const stage = stageRef.current;
+    if (stage?.requestFullscreen) {
+      try {
+        await stage.requestFullscreen();
+      } catch {
+        // iOS Safari / restricted browsers smoothly use the fixed cinema overlay.
+      }
+    }
+  }, []);
+
+  const exitFullscreen = useCallback(async () => {
+    setIsFullscreen(false);
+    if (typeof document !== "undefined" && document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // Ignore fullscreen exit errors.
+      }
+    }
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    if (isFullscreen) {
+      void exitFullscreen();
+    } else {
+      void enterFullscreen();
+    }
+  }, [enterFullscreen, exitFullscreen, isFullscreen]);
+
+  // Sync native browser Fullscreen exit (hardware Back button on Android / Esc on Desktop).
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const stage = stageRef.current;
+      if (stage && document.fullscreenElement === stage) {
+        nativeFsActiveRef.current = true;
+        setIsFullscreen(true);
+      } else if (nativeFsActiveRef.current) {
+        nativeFsActiveRef.current = false;
+        setIsFullscreen(false);
+      }
+    };
+
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
+
+  // Lock page scroll & handle Escape while in cinema fullscreen mode.
+  useEffect(() => {
+    if (!isFullscreen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        void exitFullscreen();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [exitFullscreen, isFullscreen]);
+
+  // Continuously observe the video frame size (inline AND fullscreen) for virtual-width scaling.
   useEffect(() => {
     const el = frameRef.current;
-    if (!el || sourceType !== "gdrive") return;
+    if (!el || !isDrive) return;
 
     const updateSize = () => {
       const rect = el.getBoundingClientRect();
@@ -103,10 +197,10 @@ export function VideoPlayer({
     const observer = new ResizeObserver(updateSize);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [sourceType]);
+  }, [isDrive, isFullscreen]);
 
   const shouldScaleDrive =
-    sourceType === "gdrive" &&
+    isDrive &&
     frameSize.width > 0 &&
     frameSize.height > 0 &&
     frameSize.width < GDRIVE_VIRTUAL_WIDTH;
@@ -129,43 +223,85 @@ export function VideoPlayer({
         className,
       )}
     >
+      {/* Keep stageRef & frameRef mounted identically in inline and fullscreen modes so toggling
+          fullscreen NEVER reloads the iframe or resets video playback position. */}
       <div
-        ref={frameRef}
-        dir="ltr"
+        ref={stageRef}
         className={cn(
-          "relative w-full overflow-hidden bg-night [contain:layout_paint]",
-          ASPECT_CLASSES[aspectRatio],
+          isFullscreen
+            ? "fixed inset-0 z-[100] flex items-center justify-center bg-black"
+            : "relative w-full bg-night",
         )}
       >
-        {embedUrl ? (
-          <>
-            {!isLoaded && <LoadingSkeleton />}
-            {/* Keep wrapper element constant so ResizeObserver updates never remount the iframe.
-                Placing the scale transform on the wrapper also allows the iframe itself to enter
-                native unscaled fullscreen cleanly via the browser Top Layer. */}
-            <div
-              style={wrapperStyle}
-              className={shouldScaleDrive ? "absolute top-0 left-0" : "absolute inset-0"}
-            >
-              <iframe
-                key={embedUrl}
-                src={embedUrl}
-                title={title}
-                loading="eager"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen; picture-in-picture; web-share"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-                onLoad={() => setLoadedUrl(embedUrl)}
-                className={cn(
-                  "size-full border-0 transition-opacity duration-500",
-                  isLoaded ? "opacity-100" : "opacity-0",
-                )}
-              />
-            </div>
-          </>
-        ) : (
-          <PendingPlaceholder section={section} aspectRatio={aspectRatio} />
+        {isFullscreen && (
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            aria-label="إنهاء ملء الشاشة"
+            className="absolute top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gold/50 bg-night/85 px-3.5 py-2 text-xs font-bold text-gold-light shadow-lg backdrop-blur-md transition hover:border-gold hover:bg-lapis-dark"
+          >
+            <Minimize2 className="size-3.5" aria-hidden="true" />
+            <span>إنهاء ملء الشاشة</span>
+          </button>
         )}
+
+        <div
+          ref={frameRef}
+          dir="ltr"
+          style={isFullscreen ? FULLSCREEN_FRAME_STYLES[aspectRatio] : undefined}
+          className={cn(
+            "relative overflow-hidden bg-night [contain:layout_paint]",
+            !isFullscreen && "w-full",
+            !isFullscreen && ASPECT_CLASSES[aspectRatio],
+          )}
+        >
+          {embedUrl ? (
+            <>
+              {!isLoaded && <LoadingSkeleton />}
+
+              {/* Custom scaled fullscreen launcher for Google Drive (top-left, opposite Drive's
+                  top-right popout icon) so mobile fullscreen keeps our 680px compact controls. */}
+              {isDrive && !isFullscreen && (
+                <button
+                  type="button"
+                  onClick={toggleFullscreen}
+                  dir="rtl"
+                  aria-label="عرض الفيديو بملء الشاشة"
+                  className="absolute top-2.5 left-2.5 z-20 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gold/45 bg-night/75 px-3 py-1.5 text-[11px] font-bold text-gold-light shadow-md backdrop-blur-md transition hover:border-gold hover:bg-lapis-dark"
+                >
+                  <Maximize2 className="size-3" aria-hidden="true" />
+                  <span>ملء الشاشة</span>
+                </button>
+              )}
+
+              <div
+                style={wrapperStyle}
+                className={shouldScaleDrive ? "absolute top-0 left-0" : "absolute inset-0"}
+              >
+                <iframe
+                  key={embedUrl}
+                  src={embedUrl}
+                  title={title}
+                  loading="eager"
+                  allow={
+                    isDrive
+                      ? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      : "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen; picture-in-picture; web-share"
+                  }
+                  allowFullScreen={!isDrive}
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  onLoad={() => setLoadedUrl(embedUrl)}
+                  className={cn(
+                    "size-full border-0 transition-opacity duration-500",
+                    isLoaded ? "opacity-100" : "opacity-0",
+                  )}
+                />
+              </div>
+            </>
+          ) : (
+            <PendingPlaceholder section={section} aspectRatio={aspectRatio} />
+          )}
+        </div>
       </div>
 
       {showCaption && (
@@ -176,7 +312,17 @@ export function VideoPlayer({
               <span className="truncate font-medium">{title}</span>
             </div>
             {embedUrl && (
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex flex-wrap shrink-0 items-center gap-2">
+                {isDrive && (
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-gold/45 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-gold-light transition hover:border-gold hover:bg-gold/25"
+                  >
+                    <Maximize2 className="size-3" aria-hidden="true" />
+                    <span>ملء الشاشة</span>
+                  </button>
+                )}
                 <span
                   dir="ltr"
                   className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-gold/12 px-2.5 py-0.5 text-[11px] font-semibold text-gold-light"
@@ -198,9 +344,9 @@ export function VideoPlayer({
               </div>
             )}
           </div>
-          {embedUrl && sourceType === "gdrive" && (
+          {embedUrl && isDrive && (
             <p className="mt-2 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-parchment/65">
-              لأعلى دقة (1080p) اضغط ⚙ داخل المشغّل · لإخفاء أزرار التحكم أثناء المشاهدة على الموبايل اضغط لمسة واحدة أعلى الفيديو أو افتح ملء الشاشة.
+              استخدم زر «ملء الشاشة» لفتح الفيديو بملء الشاشة بدون تداخل الأزرار، واختر 1080p من أيقونة ⚙ داخل المشغّل لأعلى دقة.
             </p>
           )}
         </figcaption>
