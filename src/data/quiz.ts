@@ -119,7 +119,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     difficulty: "easy",
     chapterId: 5,
-    episodeId: 8,
+    episodeId: 7,
   },
   {
     id: 6,

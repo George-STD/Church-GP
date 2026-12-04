@@ -163,32 +163,6 @@ export const EPISODE_REFERENCES: Record<EpisodeId, EpisodeReference[]> = {
       category: "biblical",
       title: "الشواهد الكتابية",
       details:
-        "التكوين ٢٢: ١١–١٨ (والترجمة السبعينية لآية ١٤: «في الجبل الرب رُئي»)؛ يوحنا ٨: ٥٦–٥٨، ١٧: ٥؛ كولوسي ١: ١٧.",
-    },
-    {
-      category: "patristic",
-      title: "مقال «عن الثالوث» (فصل ١٨)",
-      author: "الكاتب الكنسي المبكر نوفاتيان القس الروماني",
-      details: "حول أزلية الابن الكلمة الذي عاينه إبراهيم قبل التجسد.",
-    },
-    {
-      category: "church-book",
-      title: "الظهورات الإلهية في كتب العهد القديم",
-      author: "الشماس الدكتور إميل ماهر إسحق",
-      details: "الظهور الإلهي لإبراهيم عند تقديم إسحق وتسمية الجبل «يهوه يِرْأَه».",
-    },
-    {
-      category: "church-book",
-      title: "ظهورات الابن الوحيد في العهد القديم",
-      author: "نيافة الأنبا بيشوي",
-    },
-  ],
-
-  7: [
-    {
-      category: "biblical",
-      title: "الشواهد الكتابية",
-      details:
         "التكوين ١٥: ٩–١٨؛ إرميا ٣٤: ١٨–١٩؛ الخروج ٣: ١–٣، ١٣: ٢١، ١٩: ١٨، ٢٤: ١٧؛ العبرانيين ١٢: ١٨، ٢٩.",
     },
     {
@@ -205,7 +179,7 @@ export const EPISODE_REFERENCES: Record<EpisodeId, EpisodeReference[]> = {
     },
   ],
 
-  8: [
+  7: [
     {
       category: "biblical",
       title: "الشواهد الكتابية",
@@ -227,6 +201,25 @@ export const EPISODE_REFERENCES: Record<EpisodeId, EpisodeReference[]> = {
       category: "church-book",
       title: "ظهورات الابن الوحيد في العهد القديم",
       author: "نيافة الأنبا بيشوي",
+    },
+  ],
+
+  8: [
+    {
+      category: "biblical",
+      title: "الشواهد الكتابية",
+      details: "التكوين ٢٦: ١–٥، ٢٦: ٢٣–٢٥ (ظهورا جرار وبئر سبع وتأكيد القسم لإبراهيم).",
+    },
+    {
+      category: "church-book",
+      title: "الظهورات الإلهية في كتب العهد القديم",
+      author: "الشماس الدكتور إميل ماهر إسحق",
+      details: "ظهور يهوه لإسحق مرتين وتثبيت العهد المسياوي.",
+    },
+    {
+      category: "church-book",
+      title: "علم اللاهوت الكتابي",
+      author: "جرهاردوس فوس",
     },
   ],
 

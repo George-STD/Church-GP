@@ -30,8 +30,7 @@ export interface VideoEntry {
 /**
  * Centralized Video Registry — «الظهورات الإلهية في العهد القديم»
  *
- * Update `sourceType` ("gdrive" | "youtube"), `aspectRatio` ("9:16" | "16:9"),
- * and `sourceId` here whenever a new episode video is uploaded.
+ * All 25 course episodes mapped to their verified Google Drive video IDs (9:16).
  */
 export const VIDEOS: readonly VideoEntry[] = [
   /* ──────────────── الوحدة الأولى: الأساس اللاهوتي ──────────────── */
@@ -41,7 +40,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الأولى: الأساس اللاهوتي",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1ejaM8CxpCeGaE5SagNlWGluWEBQdrWkO",
   },
   {
     id: 2,
@@ -49,7 +48,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الأولى: الأساس اللاهوتي",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1c_2pI0AOkMFlXAJphgJpegNcw1OvlfC_",
   },
   {
     id: 3,
@@ -57,7 +56,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الأولى: الأساس اللاهوتي",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1MAU_5pElpkqojhgQQxqv11Bt84FfL5r0",
   },
   {
     id: 4,
@@ -65,7 +64,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الأولى: الأساس اللاهوتي",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1SQp0QIyM2uIoG6SsP4tyIfJ-ScHItO22",
   },
 
   /* ──────────────── الوحدة الثانية: عصر الآباء البطاركة ──────────────── */
@@ -75,31 +74,31 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1SmfQWZqP4R4YfLqEt_3qjiHWnPYGZl1q",
   },
   {
     id: 6,
-    title: "الظهور الإلهي لإبراهيم عند تقديمه إسحق",
-    section: "الوحدة الثانية: عصر الآباء البطاركة",
-    aspectRatio: "9:16",
-    sourceType: "gdrive",
-    sourceId: "",
-  },
-  {
-    id: 7,
     title: "الظهور الإلهي عند قطع الله ميثاقاً مع إبراهيم",
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1jC1UYBJyQnbJacJNEKEg3dv8Y-MIgele",
   },
   {
-    id: 8,
+    id: 7,
     title: "ظهور الله لهاجر في هيئة «ملاك الرب»",
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1r4jW15J_JDArKsRI6XnIcTjvS6IzzzpK",
+  },
+  {
+    id: 8,
+    title: "ظهور يهوه لإسحق مرتين",
+    section: "الوحدة الثانية: عصر الآباء البطاركة",
+    aspectRatio: "9:16",
+    sourceType: "gdrive",
+    sourceId: "1T8zOZbgnfbVOjF3ciwIpDXZ1bh47oSsS",
   },
   {
     id: 9,
@@ -107,7 +106,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1VC4MlZFEZ3SlD1JW3LEv_wdLI6imV8k_",
   },
   {
     id: 10,
@@ -115,7 +114,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1kwZ_XtNqRBs0zfcX6A0pjFXEh_-Q4wqi",
   },
   {
     id: 11,
@@ -123,7 +122,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1MxdfPAc5FtvIkicy78jLxy4AQRcxB15M",
   },
   {
     id: 12,
@@ -131,7 +130,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثانية: عصر الآباء البطاركة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1CL_pAP33tniqcmymZws2uObAl7XeWPOK",
   },
 
   /* ──────────────── الوحدة الثالثة: موسى والخروج وسيناء ──────────────── */
@@ -141,7 +140,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "19X6czlD5rn6-guWrTYHd2dmYjxaE73Fk",
   },
   {
     id: 14,
@@ -149,7 +148,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1pGYn6DQUwWCQEbYSyrnyE9MSHJtgOI8v",
   },
   {
     id: 15,
@@ -157,7 +156,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1_083kXx5Bcgxj7NZoJ2xk-07Y3IDny_3",
   },
   {
     id: 16,
@@ -165,7 +164,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الثالثة: موسى والخروج وسيناء",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1rJ34qL5cu62nAxeCSj7EAnELYZGhdPNB",
   },
 
   /* ──────────────── الوحدة الرابعة: القضاة والملوك والأنبياء ──────────────── */
@@ -175,7 +174,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "16YxqM9F8vpX473brg9sznsFpbvC-l-LK",
   },
   {
     id: 18,
@@ -183,7 +182,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1nIZBy-TFkMstYYOG9cRBS0ui4k3Ln5YS",
   },
   {
     id: 19,
@@ -191,7 +190,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الرابعة: القضاة والملوك والأنبياء",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1kBSuJz0IUKo9TrTiEG3CrAckZ-KB4ECa",
   },
 
   /* ──────────────── الوحدة الخامسة: الرؤى النبوية الكبرى ──────────────── */
@@ -201,7 +200,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "17YzHoc_lxKrIPSu8g4BHfqRu6KO4VCSi",
   },
   {
     id: 21,
@@ -209,7 +208,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "194OSYU4wfAxz-eQWhB97xABHpAzbG4W9",
   },
   {
     id: 22,
@@ -217,7 +216,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة الخامسة: الرؤى النبوية الكبرى",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "16oFai7XbSnImCAXl0ehcceaZkGMxgV9E",
   },
   {
     id: 23,
@@ -235,7 +234,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة السادسة: الروح القدس في العهد القديم والخاتمة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "16L4hcgOIcWUuFAu8YfE0rAHgbl013FcZ",
   },
   {
     id: 25,
@@ -243,7 +242,7 @@ export const VIDEOS: readonly VideoEntry[] = [
     section: "الوحدة السادسة: الروح القدس في العهد القديم والخاتمة",
     aspectRatio: "9:16",
     sourceType: "gdrive",
-    sourceId: "",
+    sourceId: "1idv-n7YkOVGqn-m8W5JHPEkOT9zTVVIL",
   },
 ];
 

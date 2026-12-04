@@ -393,8 +393,7 @@ export const RESEARCH_CHAPTERS: ResearchChapter[] = [
     ],
     "relatedEpisodeIds": [
       5,
-      6,
-      7
+      6
     ]
   },
   {
@@ -430,7 +429,7 @@ export const RESEARCH_CHAPTERS: ResearchChapter[] = [
       "القديس هيلاري"
     ],
     "relatedEpisodeIds": [
-      8
+      7
     ]
   },
   {
@@ -468,6 +467,9 @@ export const RESEARCH_CHAPTERS: ResearchChapter[] = [
       "جرار",
       "بئر سبع",
       "القسم لإبراهيم"
+    ],
+    "relatedEpisodeIds": [
+      8
     ]
   },
   {
